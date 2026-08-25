@@ -1,0 +1,11 @@
+{
+  "name": "cause-community",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Public scientific knowledge bundles for CAUSE",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs"
+  }
+}

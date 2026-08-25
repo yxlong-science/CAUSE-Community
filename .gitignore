@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+.mcp.json
+*.log
+.tmp/
+.DS_Store
+Thumbs.db
+
+# Local Community Studio state. Published versions and active.json are tracked.
+bundle/draft.json
+bundle/draft.json.*.deleted
+bundle/draft.json.*.published
+bundle/.mutation.lock/
+bundle/versions/.publishing-*/

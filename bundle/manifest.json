@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": "cause-inference/v1",
+  "knowledgeApiVersion": "cause-inference-items/v1",
+  "compilerVersion": 1,
+  "source": "builtin-baseline",
+  "rulesSha256": "9f02ee10ed537aa7b5707fe75aafabbfe6bcdfc68e0729bdaed3a2a1e0df3f87",
+  "examplesSha256": "25c9e6e45272b6c79d858974e2bc62fbfd533977af5d57240cec3d127d7e7ed2",
+  "bundleSha256": "e37c1893ded9dc8568fb9f7cc865ef30aa29a385f65fd18e213fbebc05783c72",
+  "knowledgeSha256": "1b4c59cd1ea2e0199fde58bc7dc19ec2232414c7ed4a2db29f68775a1fec60f1",
+  "counts": {
+    "principles": 10,
+    "pitfalls": 12,
+    "patterns": 5,
+    "lessons": 0,
+    "tombstones": 0
+  },
+  "files": {
+    "rules": "v2g_inference_rules.md",
+    "examples": "v2g_inference_examples.md",
+    "knowledge": "knowledge.json"
+  }
+}

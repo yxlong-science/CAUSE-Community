@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": "cause-inference-items/v1",
+  "compilerVersion": 1,
+  "principles": [
+    {
+      "id": "GP-0001",
+      "number": 1,
+      "title": "Think \"Variant → Gene → Phenotype\" Path",
+      "status": "active",
+      "bodyMarkdown": "The causal gene is the one where the full mechanistic path is most coherent. A variant in an enhancer that loops to a distal gene, where that gene has phenotype-relevant biology, is stronger than a variant inside a nearby gene with no phenotypic connection.\n\nThe complete path has these links:\n1. Variant affects a regulatory element (cCRE overlap, eQTL)\n2. Regulatory element connects to gene (chromatin loop, eQTL target, SCREEN linkage)\n3. Gene functions in the relevant tissue (tissue-specific expression)\n4. Gene biology connects to phenotype (disease associations, protein function, pathway)\n\nConfidence rises when **complementary, well-calibrated evidence covers different links in this path**. Do not count rows, assays, or database records as if they were independent votes, and do not use strong evidence for one link (for example, Gene → Phenotype biology) to fill a missing link elsewhere (for example, Variant → Gene)."
+    },
+    {
+      "id": "GP-0002",
+      "number": 2,
+      "title": "Tissue Context Calibrates, Not Replaces, Signal Evidence",
+      "status": "active",
+      "bodyMarkdown": "Tissue relevance and statistical support answer different questions. For a liver enzyme phenotype, an eQTL colocalisation in stomach (H4=0.99) may be convincing evidence that two signals are shared **in stomach**, but its relevance to a liver mechanism is limited. Conversely, a liver eQTL at p=1e-5 is measured in the relevant tissue but does not by itself establish that the eQTL and GWAS share a causal variant. **Do not numerically compare a colocalisation posterior with an eQTL p-value.** First assess signal sharing, allele alignment, and power; then interpret that evidence in the phenotype-relevant tissue and cell type.\n\nThis applies to:\n- eQTL and colocalisation — prioritize phenotype-relevant tissues\n- Expression data — tissue-specific expression (high z-score) matters more than absolute TPM\n- Chromatin data — liver Hi-C > GM12878 Hi-C (when available)\n- Disease associations — biliary disease associations are more relevant than neurological ones for a liver phenotype"
+    },
+    {
+      "id": "GP-0003",
+      "number": 3,
+      "title": "Regulatory Elements Act at Distance",
+      "status": "active",
+      "bodyMarkdown": "A cCRE near the variant does **NOT** necessarily regulate the nearest gene. This is one of the most common mistakes in V2G inference.\n\nKey points:\n- Enhancers can regulate genes 200–500 kb away via 3D chromatin loops\n- When you find a cCRE near the variant, check `get_gene_ccres` for candidate genes to see which genes SCREEN places it closest to, then cross-reference with GTEx eQTLs and 4DN loops for tissue-specific regulatory linkage\n- When chromatin loops connect the variant region to a distal gene, interpret this as: the regulatory element may regulate that distal gene\n- The gene at the OTHER end of a chromatin loop from the variant is a strong candidate — not evidence for the gene the variant sits inside\n\n**Cross-validating regulatory connections across data sources**: SCREEN gene-cCRE linkages and 4DN chromatin assays measure different aspects of regulatory architecture and may disagree. A chromatin contact is evidence that two regions are physically proximate in the assayed cells; **contact does not by itself establish regulatory direction, target-gene function, or a variant-mediated effect**. Do not decide conflicts by counting assay names: Hi-C, ChIA-PET, PLAC-seq, and Micro-C can share samples, biases, or the same underlying contact and are not automatically independent votes. Weigh tissue and cell relevance, resolution, reproducibility, allelic specificity, and functional perturbation. A missing SCREEN annotation cannot erase a reproducible contact, but a contact alone cannot complete the Variant → Gene link.\n\n**Hub-mediated connections are testable structural hypotheses.** Promoter hubs and CTCF anchors can mediate long-range enhancer-gene interactions, so a Variant enhancer → Gene X TSS hub → Gene Y path should not be discarded solely because it is indirect. However, the serial contact does not prove that the variant regulates Gene Y. Treat it as structural support until relevant-cell perturbation, allele-specific regulation, or another functional result establishes the direction and target.\n\n**ExPecto (sequence-based regulatory prediction).** ExPecto predicts sequence-based effects on tissue-specific expression and can prioritize follow-up when measured eQTL data are missing (Principle 8). Candidate magnitudes may be compared only within the same calibrated model, variant set, and tissue. The result is computational support, not an independent causal vote, and must not override well-matched empirical evidence. Uniformly weak predictions reduce enthusiasm for the modeled cis-regulatory mechanism but do not exclude one. The predicted sign is especially fragile because of allele orientation and aggregation; infer direction from allele-specific human data, clinical or genetic perturbation, or a validated endogenous assay whenever possible."
+    },
+    {
+      "id": "GP-0004",
+      "number": 4,
+      "title": "Disease Associations Inform Gene → Phenotype, Not Automatically Variant → Gene",
+      "status": "active",
+      "bodyMarkdown": "If a gene has reliable human genetic associations with diseases matching the phenotype category (e.g., cholestatic liver disease for a liver enzyme phenotype, or arrhythmia for a QT interval phenotype), that evidence can strengthen the **Gene → Phenotype** part of the narrative. Its role depends on whether it arises from the causal signal currently being analyzed.\n\n- **Association from THIS causal signal**: After conditional analysis, fine-mapping, LD, or colocalisation establishes shared causality, the association can support the current locus-specific chain.\n- **Association from a DIFFERENT locus or independent signal**: This can support a Gene → Phenotype prior if the other association itself maps convincingly to the gene. It does **not** establish that the current variant acts through that gene and must not be counted as current-signal Variant → Gene evidence.\n\nAlways record the source variant and locus, the strength of that association's own gene assignment, and which causal link it informs. A database row that merely places a phenotype association near a gene is not automatically gene-level causal evidence.\n\n**Read the variant's own trait spectrum, not just the query label.** The lead variant's associations across traits (from `ldtrait` / GWAS Catalog) are the most direct form of this evidence. When a variant is associated with several traits, its strongest and most direct association indicates the primary mechanism — which is not always the trait under study. Favor the gene whose biology explains that primary trait and the direction of effects across the whole pattern, over the textbook gene for the query phenotype. Weight the biological coherence of the pattern over raw significance, since association strength also reflects GWAS power."
+    },
+    {
+      "id": "GP-0005",
+      "number": 5,
+      "title": "Distance is a Starting Hypothesis, Not a Conclusion",
+      "status": "active",
+      "bodyMarkdown": "- Variant inside a gene body ≠ that gene is causal\n- The nearest gene is the **default hypothesis** — it must be tested against the evidence, not assumed correct\n- Many validated V2G assignments have the causal gene >200 kb away, connected via enhancer-promoter loops\n- Distance provides context but should never be the primary basis for ranking when other evidence is available\n- When every candidate sits far outside the promoter-proximal range (e.g. all >~100 kb, within long-range enhancer territory), the distance differences BETWEEN candidates carry no discriminating weight — 230 kb vs 264 kb is a tie, and the target is set by chromatin contacts and regulatory evidence, not by which gene is marginally closer"
+    },
+    {
+      "id": "GP-0006",
+      "number": 6,
+      "title": "L2G is a Screening-Only Signal",
+      "status": "active",
+      "bodyMarkdown": "The Open Targets Locus2Gene (L2G) model is heavily driven by distance features (`distanceSentinelTssNeighbourhood`, `distanceTssMeanNeighbourhood`, etc.). It essentially encodes distance information in a machine learning wrapper; its other inputs (VEP, eQTL colocalization) are things you already evaluate directly from raw data, so it carries little information you do not already have.\n\n- Use L2G only to help build the Step 1 short list — a high L2G is one more reason to pull a gene onto the list (recall), never a reason to leave one off.\n- After screening, do NOT use or cite L2G in the deep investigation, the narrative, or the ranking — not as an evidence line, a tier, or a tie-breaker.\n- If the L2G column were deleted, your conclusion must not change: the ranking stands on locus-specific evidence alone."
+    },
+    {
+      "id": "GP-0007",
+      "number": 7,
+      "title": "Beware Literature and Familiarity Bias",
+      "status": "active",
+      "bodyMarkdown": "- Well-studied genes have more publications. Publication count is NOT evidence of causality at a specific locus.\n- A poorly-characterized gene with zero papers can be the causal gene.\n- Gene fame (e.g., TP53, BRCA1) does not increase the probability that a nearby variant acts through that gene.\n- Apply the same depth of investigation to all candidates — do not unconsciously favor the gene you recognize."
+    },
+    {
+      "id": "GP-0008",
+      "number": 8,
+      "title": "Distinguish Missing Evidence from Calibrated Negative Evidence",
+      "status": "active",
+      "bodyMarkdown": "- **Missing or uninformative evidence**: the relevant tissue or cell type was not assayed, coverage is poor, or power is too low. This increases uncertainty and must not be used to exclude a gene.\n- **Calibrated negative evidence**: a pre-specified, adequately powered assay in the relevant context fails to support the proposed mechanism, or gives a reproducible discordant result. This can count against that specific mechanism, but it is not proof of non-causality and should not be the sole basis for excluding a gene.\n- **Knowledge absence**: zero PubMed hits or sparse annotation usually measures how little a gene has been studied, not its biological importance.\n- Always document which category applies, the relevant power and coverage, and how the limitation changes confidence.\n\n**Specifically for eQTL**: A missing or underpowered eQTL does not mean the variant fails to regulate a gene. A well-powered null in the correct cell state is more informative, but tests only the expression mechanism and is still insufficient by itself to exclude the gene. Reasons an eQTL may be unobserved include:\n- Limited sample size in the relevant tissue (e.g., GTEx liver n≈260)\n- Cell-type-specific effects diluted in bulk tissue\n- Regulatory effects at distance via enhancer-promoter loops not captured as standard cis-eQTL\n- Post-transcriptional regulation not measured by eQTL"
+    },
+    {
+      "id": "GP-0009",
+      "number": 9,
+      "title": "Multi-Signal Loci Require Per-Signal Analysis",
+      "status": "active",
+      "bodyMarkdown": "Many GWAS loci contain multiple independent signals from different studies, populations, or fine-mapping analyses. Each signal may have a different lead variant pointing to a different gene.\n\nKey points:\n- **Inventory candidates for each signal**: Record which genes contain or flank each lead or credible-set variant, but treat that as physical context rather than a gene assignment. Test every signal with locus-specific regulatory and functional evidence.\n- **Evaluate all signals, not just one**: Analyzing only one lead variant when the locus has multiple signals produces incomplete evidence. Each signal carries information about which gene(s) it implicates.\n- **Convergent signals strengthen, divergent signals complicate**: Multiple signals pointing to the same gene is convergent evidence. Signals pointing to different genes means the locus may have multiple causal mechanisms.\n- **Distance depends on the reference variant**: A gene may be \"300 kb from rs_X\" but \"0 kb from rs_Y.\" When different GWAS studies use different lead variants, a gene's proximity must be assessed relative to each signal, not just one.\n\n**Evidence belongs to the signal that produced it.** Support for a gene that comes from a variant not in LD with the current lead variant — an independent coding variant, a different GWAS lead SNP, or a separate credible set — shows only that the gene may have an independent role at the locus; it is not evidence that the current lead variant acts through that gene, and it should not be counted toward the current signal's variant-to-gene chain. Before combining such evidence, establish that the variants share a causal signal (high LD, the same credible set, conditional analysis, or colocalisation); otherwise treat it as a separate signal and map it on its own terms.\n\n**Colocalisation has a precise boundary.** A well-specified colocalisation analysis supports the hypothesis that the molecular QTL and GWAS share a causal signal. It does not by itself prove that expression mediates the phenotype, that the nominated gene is the only target, or that the relevant cell state was assayed. At multi-signal loci, condition or fine-map each signal before colocalisation. Do not dismiss a valid colocalisation merely because the locus has several signals, and do not transfer it to another signal without evidence of shared causality."
+    },
+    {
+      "id": "GP-0010",
+      "number": 10,
+      "title": "Match Evidence to the Causal Link It Tests",
+      "status": "active",
+      "bodyMarkdown": "Validation methods answer different questions and must not be treated as interchangeable votes:\n\n- **Variant → regulatory activity**: fine-mapping, allele-specific binding or accessibility, and endogenous allele editing test whether the variant changes a regulatory element.\n- **Regulatory element → Gene**: molecular-QTL colocalisation, allele-specific expression, enhancer perturbation, and target-gene rescue can test the regulatory target. Chromatin contact narrows plausible targets but does not establish regulation by itself.\n- **Gene → Phenotype**: human loss- or gain-of-function genetics, clinical perturbation, relevant-cell gene perturbation, and disease models test the gene's phenotypic role. They do not automatically identify which variant regulates that gene.\n\nEndogenous editing and rescue in a relevant human model can bridge several links when the edited allele, molecular consequence, target gene, and phenotype are all measured. Animal overexpression or knockout mainly supports Gene → Phenotype and remains subject to species and dosage differences. Reporter assays test sequence regulatory potential outside native chromatin. In silico predictions generate hypotheses. State exactly which link each result supports.\n\nHigh confidence comes from a coherent chain covered by **complementary or orthogonal evidence**, not from the number of assays. Evidence derived from the same samples, QTL, annotation pipeline, or underlying contact is correlated and must not be counted repeatedly. A decisive-looking result at one link cannot repair an unsupported link elsewhere in the chain."
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "PF-0001",
+      "number": 1,
+      "title": "Proximity trap",
+      "status": "active",
+      "bodyMarkdown": "Ranking the nearest gene #1 by default, then requiring \"extraordinary evidence\" to override. This is backwards — proximity is a hypothesis to test, not a conclusion to defend.",
+      "relatedPrincipleIds": []
+    },
+    {
+      "id": "PF-0002",
+      "number": 2,
+      "title": "Colocalisation tissue blindness",
+      "status": "active",
+      "bodyMarkdown": "Citing high H4 in any tissue without checking if it is phenotype-relevant, or comparing that posterior numerically with an eQTL p-value from another tissue. Colocalisation addresses shared causality in the assayed tissue; tissue relevance determines how well that result fits the phenotype mechanism (Principle 2).",
+      "relatedPrincipleIds": [
+        "GP-0002"
+      ]
+    },
+    {
+      "id": "PF-0003",
+      "number": 3,
+      "title": "Enhancer misattribution",
+      "status": "active",
+      "bodyMarkdown": "Assuming a cCRE in a gene body regulates that gene. Enhancers within one gene can regulate a completely different gene via chromatin loops.",
+      "relatedPrincipleIds": []
+    },
+    {
+      "id": "PF-0004",
+      "number": 4,
+      "title": "L2G as independent evidence",
+      "status": "active",
+      "bodyMarkdown": "Using L2G anywhere past Step 1 screening — as an evidence line, a tier, or a tie-breaker — when it mostly encodes distance. L2G helps build the short list (recall) but must not enter the deep investigation or the ranking. This double-counts distance and creates circular reasoning.",
+      "relatedPrincipleIds": []
+    },
+    {
+      "id": "PF-0005",
+      "number": 5,
+      "title": "Count-based or score-based evidence",
+      "status": "active",
+      "bodyMarkdown": "Treating tallies as causality — publication counts, the number of Open Targets `get_evidence` / GWAS credible-set records per gene, aggregated ML scores like L2G (Principle 6), or several assays that measure the same underlying QTL or chromatin contact. These can reflect research density, annotation duplication, distance, or correlated measurements rather than causal support. Ask which causal link each result tests and seek complementary or orthogonal evidence instead of counting rows (Principle 10).",
+      "relatedPrincipleIds": [
+        "GP-0006",
+        "GP-0010"
+      ]
+    },
+    {
+      "id": "PF-0006",
+      "number": 6,
+      "title": "Ignoring disease convergence",
+      "status": "active",
+      "bodyMarkdown": "Dismissing a gene's well-mapped association with a related disease when it informs Gene → Phenotype biology, while also failing to distinguish whether it comes from the current causal signal. Same-signal evidence can support the locus-specific chain; a different-locus association is a phenotype prior only and cannot fill the current Variant → Gene link (Principles 4 and 9).",
+      "relatedPrincipleIds": []
+    },
+    {
+      "id": "PF-0007",
+      "number": 7,
+      "title": "eQTL as gatekeeper",
+      "status": "active",
+      "bodyMarkdown": "Using eQTL presence or absence as a hard filter without checking tissue, cell state, power, or signal sharing. Missing or underpowered evidence increases uncertainty; a well-powered relevant null is limited counterevidence for the expression mechanism, not proof that the gene is non-causal (Principle 8).",
+      "relatedPrincipleIds": [
+        "GP-0008"
+      ]
+    },
+    {
+      "id": "PF-0008",
+      "number": 8,
+      "title": "Database annotation as hard negative",
+      "status": "active",
+      "bodyMarkdown": "Treating a weak or absent linkage from one database (e.g., SCREEN) as definitive evidence of no regulatory connection, or making the reverse error of treating one or several chromatin-contact assays as proof of regulation. Cross-validate relevant-cell structure with allele-specific or perturbational evidence. A hub-mediated path is a plausible structural hypothesis, not a proven regulatory direction (Principles 3 and 10).",
+      "relatedPrincipleIds": []
+    },
+    {
+      "id": "PF-0009",
+      "number": 9,
+      "title": "Colocalization trap at multi-signal loci",
+      "status": "active",
+      "bodyMarkdown": "At a multi-signal locus, running colocalisation without conditioning or signal-specific fine-mapping can mix causal signals and overstate support for a nearby gene. A valid, relevant-tissue colocalisation supports shared causality but does not prove mediation or exclusivity; it should neither be treated as a verdict nor discarded simply because other signals exist. Test robustness with signal-specific analyses and ask whether complementary evidence covers the remaining Variant → Gene → Phenotype links (Principles 9 and 10).",
+      "relatedPrincipleIds": []
+    },
+    {
+      "id": "PF-0010",
+      "number": 10,
+      "title": "Single-variant tunnel vision",
+      "status": "active",
+      "bodyMarkdown": "Analyzing a locus through only one lead variant when multiple GWAS studies have reported different lead SNPs at the locus. Each signal may implicate a different gene. Comprehensive signal inventory (Open Targets + GWAS Catalog + published literature) must be completed before reasoning begins — see Principle 9.",
+      "relatedPrincipleIds": [
+        "GP-0009"
+      ]
+    },
+    {
+      "id": "PF-0011",
+      "number": 11,
+      "title": "Query-phenotype anchoring",
+      "status": "active",
+      "bodyMarkdown": "Defaulting to the canonical gene for the trait name in the query without checking the variant's own association profile. A variant supplied as a \"[trait Y]\" hit may be most strongly associated with a related trait X, with Y as a downstream consequence — so the causal gene is the one acting through X. Identify the variant's strongest, most direct association before choosing which gene's biology to match. (Positive form: Principle 4.)",
+      "relatedPrincipleIds": [
+        "GP-0004"
+      ]
+    },
+    {
+      "id": "PF-0012",
+      "number": 12,
+      "title": "Cross-signal evidence transfer",
+      "status": "active",
+      "bodyMarkdown": "Supporting a gene with evidence from a variant that is not in LD with the current lead variant — an independent coding variant, a different lead SNP, or a separate credible set. That evidence shows the gene has an independent role at the locus, not that the current variant acts through it. Attribute each piece of evidence to the signal that produced it, and combine signals only after shared causality is established (LD, a shared credible set, or colocalization). (Positive form: Principle 9.)",
+      "relatedPrincipleIds": [
+        "GP-0009"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "EX-0001",
+      "number": 1,
+      "title": "Enhancer-to-Distal-Gene — 8q24 / MYC in Colorectal Cancer",
+      "status": "active",
+      "fields": {
+        "scenarioMarkdown": "Variant lies in a \"gene desert\" with no nearby protein-coding genes, but a chromatin loop connects it to a distant oncogene.\n\n```\nLocus: chr8q24 | Phenotype: Colorectal cancer risk | Lead: rs6983267\n\nGene     Distance     eQTL           Chromatin Loop     Biology\nFAM84B   ~800 kb      No             No                 No cancer link\nPVT1     ~60 kb       Possible       Weak               lncRNA, unclear role\nMYC      ~335 kb      No standard    YES (confirmed)    Proto-oncogene, Wnt target\n```",
+        "screeningMarkdown": "The variant sits in a gene desert — no protein-coding gene within hundreds of kilobases. MYC (~335 kb away) is the nearest well-characterized gene. PVT1, a lncRNA, is closer but has unclear function. There is no obvious \"nearest gene\" to serve as default hypothesis.",
+        "deepDiveMarkdown": "**Deep dive on PVT1**: Closer to the variant, but functional connection to colorectal cancer risk is weak. Some evidence of expression association, but no validated mechanistic path to cancer risk at this locus.\n\n**Deep dive on MYC**: Despite being ~335 kb away, multiple lines of evidence converge:\n1. **Chromatin loop**: Chromosome conformation capture (3C) confirmed physical interaction between the rs6983267 region and the MYC promoter (Pomerantz et al., *Nat Genet* 2009; Tuupanen et al., *MCB* 2009)\n2. **Allele-specific enhancer**: The risk G allele preferentially binds the β-catenin/TCF4 (TCF7L2) complex — a key effector of Wnt signaling, the pathway most frequently dysregulated in colorectal cancer (Tuupanen et al., *MCB* 2009)\n3. **Allele-specific MYC expression**: The risk allele enhances transcription of the linked MYC allele in *cis* (Tuupanen et al., *MCB* 2009)\n4. **Tissue-specific looping**: The chromatin interactions are tissue-specific, showing different patterns across colon, prostate, and breast cancer cell lines, consistent with the tissue-specific cancer associations at 8q24 (Wright et al., *PNAS* 2010)\n5. **In vivo enhancer**: BAC enhancer-trapping in mice confirmed the variant lies within a genuine enhancer whose activity mirrors MYC expression pattern (Wasserman et al., *Genome Res* 2010)",
+        "narrativeMarkdown": "\"rs6983267 lies within a Wnt-responsive enhancer element in a gene desert at 8q24. The risk G allele strengthens TCF7L2/β-catenin binding, increasing enhancer activity. This enhancer physically loops ~335 kb to the MYC promoter, upregulating MYC expression in *cis*. MYC is the master proliferation driver in the Wnt pathway — the pathway most frequently activated in colorectal tumorigenesis.\" Complete path: Variant → Wnt-responsive enhancer → Chromatin loop → MYC → Proliferation → Cancer.",
+        "inferenceMarkdown": "MYC — **HIGH confidence**\n\nDespite a 335 kb distance and a gene desert with no nearby coding genes, the chromatin loop, allele-specific transcription factor binding, and direct *cis*-regulatory effect on MYC expression form a complete and validated causal narrative.",
+        "takeawayMarkdown": "At this gene-desert locus, the long-range contact is persuasive because it is joined by allele-specific enhancer activity and a direct *cis*-expression effect on MYC. A contact alone would identify a structural candidate, not prove regulation. When no nearby gene explains the signal, broaden the search to distal targets and ask which one completes the locus-specific Variant → Gene → Phenotype chain.",
+        "referencesMarkdown": "- Pomerantz MM et al. The 8q24 cancer risk variant rs6983267 shows long-range interaction with MYC in colorectal cancer. *Nat Genet* 41:882–884 (2009)\n- Tuupanen S et al. Upregulation of c-MYC in *cis* through a large chromatin loop linked to a cancer risk-associated SNP in colorectal cancer cells. *Mol Cell Biol* 29:5572–5583 (2009)\n- Wright JB et al. 8q24 prostate, breast, and colon cancer risk loci show tissue-specific long-range interaction with MYC. *PNAS* 107:9742–9746 (2010)"
+      },
+      "relatedPrincipleIds": [],
+      "relatedPitfallIds": []
+    },
+    {
+      "id": "EX-0002",
+      "number": 2,
+      "title": "Tissue-Relevant eQTL — SORT1 at 1p13 for LDL Cholesterol",
+      "status": "active",
+      "fields": {
+        "scenarioMarkdown": "A noncoding variant creates a transcription factor binding site that drives liver-specific gene expression changes. Functional studies in mice support the gene's downstream role in lipid biology.\n\n```\nLocus: chr1p13.3 | Phenotype: LDL cholesterol / MI risk | Lead: rs12740374\n\nGene      Position         Liver eQTL       Liver Expression    LDL Biology\nCELSR2    Flanking SNP     Yes (secondary)  Moderate            No direct link\nPSRC1     Flanking SNP     Yes (secondary)  Moderate            No direct link\nSORT1     ~10 kb           YES (primary)    High                Lipoprotein trafficking\nSARS      ~100 kb          No               Low (liver)         tRNA synthetase\n```",
+        "screeningMarkdown": "The variant rs12740374 sits in a 6.1 kb intergenic region between CELSR2 and PSRC1 stop codons. It is a liver eQTL for three genes — CELSR2, PSRC1, and SORT1. All three enter the short list. SORT1 has the most relevant biology (lipoprotein trafficking).",
+        "deepDiveMarkdown": "**Deep dive on CELSR2/PSRC1**: These genes flank the variant and show eQTL effects. However, neither has a known biological connection to LDL cholesterol metabolism. Their eQTL signals may reflect co-regulation within the same chromatin domain rather than a causal role. No functional validation links them to lipid phenotypes.\n\n**Deep dive on SORT1**: The rs12740374 minor allele (T) creates a *de novo* C/EBP (CCAAT/enhancer binding protein) transcription factor binding site:\n1. **Mechanism**: The T allele generates a functional C/EBPα binding site that does not exist with the major G allele. C/EBPα is a master regulator of liver gene expression (Musunuru et al., *Nature* 2010)\n2. **Liver-specific eQTL**: The variant drives SORT1 expression specifically in liver — the phenotype-relevant tissue for LDL metabolism (Musunuru et al., *Nature* 2010)\n3. **Mouse validation**: Sort1 overexpression in mouse liver reduced plasma LDL-C and VLDL. Sort1 knockdown increased them. This directly demonstrates SORT1's role in hepatic lipoprotein export (Musunuru et al., *Nature* 2010; Kjolby et al., *Cell Metab* 2010)\n4. **Effect size**: Minor allele carriers have ~40% lower myocardial infarction risk — comparable in magnitude to common variants in LDLR and PCSK9",
+        "narrativeMarkdown": "\"rs12740374 creates a C/EBPα binding site in liver, driving increased SORT1 expression. SORT1 (sortilin) is a sorting receptor in hepatocytes that regulates VLDL particle secretion into plasma. Higher SORT1 expression reduces hepatic VLDL export, lowering circulating LDL cholesterol and myocardial infarction risk.\" Complete path: Variant → C/EBP binding site → Liver eQTL → SORT1 → VLDL secretion → LDL-C.",
+        "inferenceMarkdown": "SORT1 — **HIGH confidence**\n\nAlthough the variant is equidistant from CELSR2 and PSRC1, the tissue-relevant eQTL mechanism (liver-specific C/EBP binding), the direct biological role in lipoprotein trafficking, and mouse functional validation converge on SORT1 as the causal gene.",
+        "takeawayMarkdown": "Here, the liver-specific molecular mechanism identifies the relevant target among several co-regulated genes, while mouse overexpression and knockdown support the downstream SORT1 → lipoprotein phenotype link. The animal experiments do not by themselves prove that the human variant regulates SORT1; high confidence comes from their agreement with the human allele-created binding site and liver eQTL.",
+        "referencesMarkdown": "- Musunuru K et al. From noncoding variant to phenotype via SORT1 at the 1p13 cholesterol locus. *Nature* 466:714–719 (2010)\n- Kjolby M et al. Sort1, encoded by the cardiovascular risk locus 1p13.3, is a regulator of hepatic lipoprotein export. *Cell Metab* 12:213–223 (2010)"
+      },
+      "relatedPrincipleIds": [],
+      "relatedPitfallIds": []
+    },
+    {
+      "id": "EX-0003",
+      "number": 3,
+      "title": "Multi-Evidence Convergence — TCF7L2 at 10q25 for Type 2 Diabetes",
+      "status": "active",
+      "fields": {
+        "scenarioMarkdown": "The strongest GWAS signal for T2D, where complementary genetic, epigenomic, expression, and biological evidence covers successive links in the same mechanistic chain.\n\n```\nLocus: chr10q25.2 | Phenotype: Type 2 diabetes | Lead: rs7903146\n\nGene       Distance    Islet Chromatin    Expression         Biology\nTCF7L2     0 kb *      Open (FAIRE+)      Master regulator   Wnt/β-cell function\nVTI1A      ~200 kb     No signal          Low (islet)        Vesicle trafficking\n```",
+        "screeningMarkdown": "rs7903146 is located in intron 3 of TCF7L2 — the variant is inside the gene. TCF7L2 is the default and essentially the only strong candidate, as VTI1A is distant and has no islet-specific evidence. But the key question is: does the evidence inside TCF7L2 actually support a causal mechanism, or is proximity misleading?",
+        "deepDiveMarkdown": "**Deep dive on TCF7L2**: Every evidence type points to TCF7L2 with mechanistic coherence:\n1. **Islet-specific open chromatin**: rs7903146 resides within an islet-selective open chromatin site (FAIRE-seq positive), indicating it is in an active regulatory element in the disease-relevant tissue (Gaulton et al., *Nat Genet* 2010)\n2. **Allele-specific enhancer**: The T (risk) allele shows higher enhancer activity than the C allele across multiple islet and beta-cell reporter assays. Approximately 30% of tested sequences in the 92 kb association interval have cis-regulatory activity (Savic et al., *EJHG* 2014)\n3. **Expression effect**: The T/T genotype is associated with higher TCF7L2 expression in human pancreatic islets (Savic et al., *EJHG* 2014)\n4. **Islet function**: T/T carriers show reduced basal and glucose-stimulated insulin secretion, reduced islet density, and altered islet morphology — the direct cellular phenotypes of T2D (Locke et al., *Diabetologia* 2012)\n5. **Biological role**: TCF7L2 is a transcription factor in the Wnt signaling pathway and a master regulator of insulin production and processing. TCF7L2 knockdown in islets impairs insulin gene expression and secretion (Zhou et al., *Cell Metab* 2014)\n6. **Genetic effect size**: OR ≈ 1.4 per allele — the largest effect of any common T2D variant (Grant et al., *Nat Genet* 2006)",
+        "narrativeMarkdown": "\"rs7903146 lies within an islet-specific enhancer in TCF7L2 intron 3. The T risk allele increases enhancer activity, elevating TCF7L2 expression in beta cells. TCF7L2 is a Wnt pathway transcription factor that directly regulates insulin gene transcription. Dysregulated TCF7L2 expression impairs insulin secretion and islet architecture, driving T2D risk.\" Complete path: Variant → Islet enhancer → TCF7L2 expression → Wnt/insulin regulation → Beta-cell dysfunction → T2D.",
+        "inferenceMarkdown": "TCF7L2 — **HIGH confidence**\n\nThis is a strong example of mechanistic convergence: islet-specific chromatin, allele-specific enhancer activity, gene expression, cellular phenotype, and molecular biology cover complementary parts of the TCF7L2 chain. These results should not be counted as five independent votes, but their coherent direction in the relevant tissue supports high confidence.",
+        "takeawayMarkdown": "A variant lying inside a gene is only the starting hypothesis. In this case, complementary evidence in islets supports regulatory activity, target-gene expression, and a matching cellular phenotype, so the chain rather than proximity justifies high confidence. Correlated assays should not be double-counted, and a missing critical link would still limit the conclusion.",
+        "referencesMarkdown": "- Grant SF et al. Variant of transcription factor 7-like 2 (TCF7L2) gene confers risk of type 2 diabetes. *Nat Genet* 38:320–323 (2006)\n- Gaulton KJ et al. A map of open chromatin in human pancreatic islets. *Nat Genet* 42:255–259 (2010)\n- Locke JM et al. TCF7L2 rs7903146 impairs islet function and morphology in non-diabetic individuals. *Diabetologia* 55:2677–2681 (2012)\n- Savic D et al. Redundant enhancers and causal variants in the TCF7L2 gene. *Eur J Hum Genet* 22:24–30 (2014)\n- Zhou Y et al. TCF7L2 is a master regulator of insulin production and processing. *Cell Metab* 20:767–778 (2014)"
+      },
+      "relatedPrincipleIds": [],
+      "relatedPitfallIds": []
+    },
+    {
+      "id": "EX-0004",
+      "number": 4,
+      "title": "Ambiguous Locus — 9p21.3 for Coronary Artery Disease",
+      "status": "active",
+      "fields": {
+        "scenarioMarkdown": "The most replicated CAD GWAS signal in history, yet after nearly two decades of research, the causal gene and mechanism remain debated. Multiple competing hypotheses coexist.\n\n```\nLocus: chr9p21.3 | Phenotype: Coronary artery disease | Lead: rs10811656, rs10757278\n\nGene         Distance    Expression           Mechanism Hypothesis\nCDKN2B-AS1   0 kb *      Multiple isoforms    lncRNA regulation (ANRIL)\nCDKN2A       Adjacent    Cell cycle control    Senescence / proliferation\nCDKN2B       Adjacent    Cell cycle control    VSMC proliferation\nIFNA21       ~200 kb     IFNγ signaling        Inflammatory pathway\n```",
+        "screeningMarkdown": "The CAD-associated variants cluster in a 58 kb region within CDKN2B-AS1 (ANRIL), a long noncoding RNA. CDKN2A and CDKN2B, encoding cell cycle regulators (p16^INK4a, p14^ARF, p15^INK4b), are immediately adjacent. All three genes enter the short list. The risk region is remarkably enhancer-dense — six times the genome average (Harismendy et al., *Nature* 2011).",
+        "deepDiveMarkdown": "**Deep dive on CDKN2B-AS1 (ANRIL)**: Most risk SNPs physically reside within ANRIL. SNP associations explain 20% of ANRIL expression variance, compared to only 8% for CDKN2A and 5% for CDKN2B — suggesting ANRIL is the primary transcriptional target (Holdt et al., *PLoS Genet* 2010). ANRIL has both linear and circular RNA isoforms with potentially opposing effects on atherogenesis (Holdt et al., *Front Cardiovasc Med* 2018). However, ANRIL's exact molecular mechanism remains unclear.\n\n**Deep dive on CDKN2A/CDKN2B**: These tumor suppressors regulate cell cycle arrest and senescence. They are biologically relevant to vascular smooth muscle cell (VSMC) proliferation, a key process in atherosclerotic plaque formation. But: the risk variants do not strongly affect CDKN2A/B expression relative to ANRIL, and mouse knockouts of the orthologous region show inconsistent results because the region is poorly conserved across species (Visel et al., *Nature* 2010).\n\n**Deep dive on IFNγ/STAT1 pathway**: Risk alleles of rs10811656 and rs10757278 disrupt a STAT1 binding site within an enhancer. In non-risk cells, STAT1 binds and represses CDKN2B-AS1 via interferon-γ signaling; in risk cells, STAT1 cannot bind, derepressing ANRIL (Harismendy et al., *Nature* 2011). This is the most mechanistically detailed hypothesis, but it has not been conclusively validated in vivo.\n\n**Recent development (2024)**: iPSC-derived VSMC studies show that 9p21.3 risk haplotypes drive VSMCs toward an osteochondrogenic (bone/cartilage-like) state — a disease-promoting phenotype — involving novel genes LIMCH1 and CRABP1, neither of which was previously implicated (Shah et al., *bioRxiv* 2024).",
+        "narrativeMarkdown": "- ANRIL story: \"Risk variants alter ANRIL isoform expression via STAT1 binding disruption... then ANRIL regulates CDKN2B epigenetically... leading to...\" The downstream path from ANRIL to atherosclerosis has multiple proposed but unvalidated mechanisms.\n- CDKN2A/B story: \"Risk variants affect cell cycle regulators that control VSMC proliferation...\" But the expression evidence points more strongly to ANRIL than to CDKN2A/B.\n- Osteochondrogenic story: \"Risk variants drive VSMC transdifferentiation...\" This is recent and uses the most physiologically relevant model, but involves unexpected genes (LIMCH1, CRABP1).",
+        "inferenceMarkdown": "CDKN2B-AS1 (ANRIL) as primary candidate, with CDKN2A/B as secondary — **LOW confidence**\n\nState explicitly:\n- After ~18 years of research, no single gene has a complete, validated narrative\n- The lncRNA ANRIL is the most likely primary target based on expression data, but the downstream mechanism is unclear\n- The 9p21 region is poorly conserved across species, limiting animal model validation\n- Recent iPSC studies suggest unexpected effector genes not previously considered\n- The ranking could change with better vascular cell-type-specific chromatin and expression data",
+        "takeawayMarkdown": "When evidence is genuinely ambiguous, be honest. The most replicated GWAS signal in cardiovascular genetics still lacks a resolved causal mechanism. Forcing a single winner when multiple hypotheses have partial support is intellectually dishonest. Document competing models, state what is missing, and acknowledge that proximity to an interesting gene (CDKN2A/B) and existing knowledge about ANRIL do not constitute proof.",
+        "referencesMarkdown": "- McPherson R et al. A common allele on chromosome 9 associated with coronary heart disease. *Science* 316:1488–1491 (2007)\n- Holdt LM et al. ANRIL expression is associated with atherosclerosis risk at chromosome 9p21. *PLoS Genet* 6:e1001233 (2010)\n- Harismendy O et al. 9p21 DNA variants associated with coronary artery disease impair interferon-γ signalling response. *Nature* 470:264–268 (2011)\n- Holdt LM & Teupser D. Long noncoding RNA ANRIL: Lnc-ing genetic variation at the chromosome 9p21 locus to molecular mechanisms of atherosclerosis. *Front Cardiovasc Med* 5:145 (2018)\n- Shah S et al. The 9p21.3 coronary artery disease risk locus drives vascular smooth muscle cells to an osteochondrogenic state. *bioRxiv* (2024)"
+      },
+      "relatedPrincipleIds": [],
+      "relatedPitfallIds": []
+    },
+    {
+      "id": "EX-0005",
+      "number": 5,
+      "title": "Literature Trap — FTO / IRX3 / IRX5 for Obesity",
+      "status": "active",
+      "fields": {
+        "scenarioMarkdown": "The gene literally named \"Fat mass and Obesity-associated\" (FTO) was universally assumed to be the causal gene at the strongest obesity GWAS locus. It took 7 years to discover the real target.\n\n```\nLocus: chr16q12.2 | Phenotype: BMI / Obesity | Lead: rs1421085 (FTO intron 1)\n\nGene    Distance     Expression (brain)    Expression (adipose)    Literature\nFTO     0 kb *       No correlation        Ubiquitous              1,000+ papers (obesity)\nIRX3    ~500 kb      YES (correlates)      Preadipocyte-specific   ~10 papers (2014)\nIRX5    ~600 kb      Not tested            Preadipocyte-specific   ~5 papers (2014)\n```",
+        "screeningMarkdown": "The variant rs1421085 sits in intron 1 of FTO. FTO is the overwhelming default hypothesis — it was literally named after this GWAS association (Frayling et al., *Science* 2007), and by 2014 over 1,000 papers had investigated FTO's m6A RNA demethylase function in obesity biology. However, two flags should prompt deeper investigation: (1) obesity-associated SNPs did not correlate with FTO expression in the human tissues tested; (2) IRX3, a homeobox gene ~500 kb away, shows expression correlated with obesity SNP genotype in human brain.",
+        "deepDiveMarkdown": "**Deep dive on FTO (the famous gene)**:\n- FTO is an RNA demethylase (m6A modification) with extensive literature on its enzymatic role in adipogenesis, energy homeostasis, and obesity\n- However, at **this specific locus**, the proposed FTO mechanism lacks support:\n  - Obesity-associated SNP genotypes did not correlate with FTO mRNA levels in the human tissues tested (Smemo et al., *Nature* 2014). This is a lack of support for that expression mechanism in those datasets, not proof that every possible FTO mechanism is absent.\n  - The SNPs are noncoding and do not affect FTO protein sequence\n  - FTO's demethylase function may be relevant to obesity through other genomic mechanisms, but it does not establish that the 16q12 GWAS variants act through FTO\n- A locus-specific Variant → FTO link is not supported by these results. FTO's fame reflects general Gene → Phenotype knowledge, not evidence connecting this variant to FTO.\n\n**Deep dive on IRX3/IRX5 (the unknown genes)**:\n1. **Chromatin loop**: Obesity-associated variants in FTO intron 1 form long-range chromatin interactions with the IRX3 promoter, spanning ~500 kb across human, mouse, and zebrafish genomes (Smemo et al., *Nature* 2014)\n2. **Expression correlation**: Obesity SNP genotypes correlate with IRX3 expression in human brain but NOT with FTO expression (Smemo et al., *Nature* 2014)\n3. **Mouse knockout**: Irx3-deficient mice are ~30% lighter, with reduced fat mass, increased basal metabolic rate, and resistance to high-fat diet obesity (Smemo et al., *Nature* 2014)\n4. **Molecular mechanism**: rs1421085 T→C disrupts a conserved ARID5B repressor binding motif. Loss of ARID5B binding derepresses a preadipocyte enhancer, doubling IRX3 and IRX5 expression during adipocyte differentiation (Claussnitzer et al., *NEJM* 2015)\n5. **Cellular phenotype**: Elevated IRX3/IRX5 shifts adipocyte development from energy-dissipating beige fat to energy-storing white fat, reducing mitochondrial thermogenesis 5-fold (Claussnitzer et al., *NEJM* 2015)\n6. **CRISPR validation**: Repairing rs1421085 via CRISPR-Cas9 in patient-derived adipocytes restored ARID5B binding, normalized IRX3/IRX5 expression, reactivated browning programs, and restored thermogenesis 7-fold (Claussnitzer et al., *NEJM* 2015)",
+        "narrativeMarkdown": "- FTO story: \"The variant is in FTO intron 1. FTO is a well-known obesity gene with 1,000+ papers...\" But the tested data do not support a variant-driven FTO expression mechanism. The literature reflects general Gene → Phenotype knowledge, not locus-specific Variant → Gene evidence.\n- IRX3/IRX5 story: \"rs1421085 disrupts an ARID5B repressor motif, derepressing an enhancer that loops ~500 kb to IRX3/IRX5. Their overexpression shifts adipocytes from beige to white, impairing thermogenesis and promoting fat storage. CRISPR repair of the single variant reverses the entire phenotype.\" Complete path with CRISPR validation: Variant → ARID5B motif loss → Enhancer derepression → Chromatin loop → IRX3/IRX5 → Beige-to-white switch → Reduced thermogenesis → Obesity.",
+        "inferenceMarkdown": "IRX3/IRX5 — **HIGH confidence**\n\nThis is an important cautionary tale in GWAS interpretation. The gene named after the obesity association was not supported as the target of this regulatory mechanism. Poorly characterized homeobox genes ~500 kb away, with few obesity publications before 2014, became the strongly supported targets after chromatin, expression, perturbation, and endogenous CRISPR rescue connected the locus to IRX3/IRX5.",
+        "takeawayMarkdown": "Publication count reflects research history, not locus-specific causality. Gene fame may inform general biology, but it cannot substitute for evidence connecting this variant to this gene at this locus. Here, the positive IRX3/IRX5 mechanistic chain—not merely the absence of an FTO eQTL—drives the ranking. Always ask whether the conclusion would survive if the gene names and publication counts were hidden.",
+        "referencesMarkdown": "- Frayling TM et al. A common variant in the FTO gene is associated with body mass index and predisposes to childhood and adult obesity. *Science* 316:889–894 (2007)\n- Smemo S et al. Obesity-associated variants within FTO form long-range functional connections with IRX3. *Nature* 507:371–375 (2014)\n- Claussnitzer M et al. FTO obesity variant circuitry and adipocyte browning in humans. *N Engl J Med* 373:895–907 (2015)"
+      },
+      "relatedPrincipleIds": [],
+      "relatedPitfallIds": []
+    }
+  ],
+  "lessons": [],
+  "tombstones": []
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yxlong-science/CAUSE-Community/blob/main/schema/cause-inference-items-v1.schema.json",
+  "title": "CAUSE inference knowledge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "apiVersion",
+    "compilerVersion",
+    "principles",
+    "pitfalls",
+    "patterns",
+    "lessons",
+    "tombstones"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "apiVersion": { "const": "cause-inference-items/v1" },
+    "compilerVersion": { "const": 1 },
+    "principles": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/principle" },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "pitfalls": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pitfall" },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "patterns": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pattern" },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "lessons": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/lesson" },
+      "maxItems": 256
+    },
+    "tombstones": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/tombstone" },
+      "maxItems": 1024
+    }
+  },
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": ["id", "number", "title", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(GP|PF|EX|KL)-[0-9]{4}$" },
+        "number": { "type": "integer", "minimum": 1, "maximum": 9999 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "status": { "enum": ["active", "retired"] }
+      }
+    },
+    "idArray": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(GP|PF|EX|KL)-[0-9]{4}$" },
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "principle": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "number", "title", "status", "bodyMarkdown"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^GP-[0-9]{4}$" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 9999 },
+            "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "status": { "enum": ["active", "retired"] },
+            "bodyMarkdown": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "pitfall": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "number", "title", "status", "bodyMarkdown", "relatedPrincipleIds"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^PF-[0-9]{4}$" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 9999 },
+            "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "status": { "enum": ["active", "retired"] },
+            "bodyMarkdown": { "type": "string", "minLength": 1 },
+            "relatedPrincipleIds": { "$ref": "#/$defs/idArray" }
+          }
+        }
+      ]
+    },
+    "pattern": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "number", "title", "status", "fields", "relatedPrincipleIds", "relatedPitfallIds"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^EX-[0-9]{4}$" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 9999 },
+            "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "status": { "enum": ["active", "retired"] },
+            "fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["scenarioMarkdown", "screeningMarkdown", "deepDiveMarkdown", "narrativeMarkdown", "inferenceMarkdown", "takeawayMarkdown", "referencesMarkdown"],
+              "properties": {
+                "scenarioMarkdown": { "type": "string", "minLength": 1 },
+                "screeningMarkdown": { "type": "string", "minLength": 1 },
+                "deepDiveMarkdown": { "type": "string", "minLength": 1 },
+                "narrativeMarkdown": { "type": "string", "minLength": 1 },
+                "inferenceMarkdown": { "type": "string", "minLength": 1 },
+                "takeawayMarkdown": { "type": "string", "minLength": 1 },
+                "referencesMarkdown": { "type": "string", "minLength": 1 }
+              }
+            },
+            "relatedPrincipleIds": { "$ref": "#/$defs/idArray" },
+            "relatedPitfallIds": { "$ref": "#/$defs/idArray" }
+          }
+        }
+      ]
+    },
+    "lesson": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "number", "title", "status", "bodyMarkdown", "sourcePatternIds"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^KL-[0-9]{4}$" },
+            "number": { "type": "integer", "minimum": 1, "maximum": 9999 },
+            "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "status": { "enum": ["active", "retired"] },
+            "bodyMarkdown": { "type": "string", "minLength": 1 },
+            "sourcePatternIds": { "$ref": "#/$defs/idArray" }
+          }
+        }
+      ]
+    },
+    "tombstone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "retiredFromBundleId", "previousContentSha256"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(GP|PF|EX|KL)-[0-9]{4}$" },
+        "kind": { "enum": ["principle", "pitfall", "pattern", "lesson"] },
+        "retiredFromBundleId": { "type": "string", "minLength": 1 },
+        "previousContentSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}
