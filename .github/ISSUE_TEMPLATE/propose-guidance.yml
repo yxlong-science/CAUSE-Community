@@ -1,0 +1,69 @@
+name: Propose scientific guidance
+description: Suggest a Rule, Pitfall, or Example without editing files or using Git.
+title: "[Proposal]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for improving CAUSE. Keep this proposal public, scientific, and reusable. Do not include credentials, patient data, private datasets, or local machine details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Guidance type
+      description: Choose the closest fit; maintainers can refine it during review.
+      options:
+        - Rule / Principle
+        - Pitfall
+        - Example / Pattern
+        - Retirement or correction
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: affected_ids
+    attributes:
+      label: Existing item IDs
+      description: List affected GP-####, PF-####, or EX-#### IDs; write "new" or "unsure" when appropriate.
+      placeholder: GP-0003, PF-0007
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Give the wording or behavior you want CAUSE guidance to adopt.
+      placeholder: Describe the smallest reusable scientific change.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Scientific rationale and public evidence
+      description: Explain why the change is justified and link publications, DOIs, datasets, or stable public sources.
+      placeholder: Rationale, followed by public links or citations.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, limitations, and uncertainty
+      description: State where the proposal applies, where it does not, and what remains uncertain.
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Suggested independent reviewer (optional)
+      description: A GitHub username for a qualified reviewer who is not the contributor.
+      placeholder: "@reviewer"
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Public contribution confirmations
+      options:
+        - label: I have the right to share this proposal and its evidence publicly.
+          required: true
+        - label: This proposal contains no credentials, patient data, private data, local paths, or runtime configuration.
+          required: true
+        - label: I understand that acceptance requires automated validation and independent scientific review.
+          required: true

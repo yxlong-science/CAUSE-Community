@@ -17,8 +17,15 @@ CAUSE Community uses two compatible contracts:
   with new hashes.
 - Rollback reactivates an earlier immutable version; it does not rewrite
   history.
+- A local activation is a testable candidate. A merge to `main` after CI and
+  independent GitHub approval is the official community acceptance event.
+- GitHub pull-request authorship, review approval, merge commit, and CI result
+  are the authoritative process record. Manifest attribution is content
+  metadata and cannot substitute for an actual review approval.
 - `KL-####` Lessons exist only for legacy compatibility. New reusable guidance
   belongs in Principles unless the content contract is versioned explicitly.
 
-The active pointer is small and mutable; version directories are content
-addressed and immutable.
+The active pointer is small and mutable; version directories are immutable and
+hash-verified. The manifest hash protects the complete stored release, while
+GitHub's reviewed commit SHA binds the release files to the public approval
+record.
