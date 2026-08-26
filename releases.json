@@ -3,15 +3,15 @@
   "apiVersion": "cause-community-releases/v1",
   "channels": {
     "stable": {
-      "releaseSequence": 1,
-      "generalVersion": "1.0.0",
+      "releaseSequence": 2,
+      "generalVersion": "0.1.0",
       "minAppVersion": "0.1.0",
       "publishedAt": "2026-08-26T00:00:00.000Z",
       "bundlePath": "bundle",
       "manifestPath": "bundle/manifest.json",
       "bundleSha256": "e37c1893ded9dc8568fb9f7cc865ef30aa29a385f65fd18e213fbebc05783c72",
-      "releaseSha256": "e378de6f8dad34bf4f4b728d104a5d928c17345f6aebda31259cc3499e6d71db",
-      "manifestSha256": "0692db3b8f2715ac122a1436de627e4f817591babe232b193335f369c948be31",
+      "releaseSha256": "8a0bab421b548ac67e17a138daa6b122edd399b1dbfee00c0d3e3596540e4ad6",
+      "manifestSha256": "84e04703466a8428276d73825674714500e38f197369212e31c1b3b1484a2ade",
       "provenance": {
         "status": "official-baseline",
         "issueUrl": null,
