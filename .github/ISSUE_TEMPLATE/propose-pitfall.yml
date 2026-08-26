@@ -1,0 +1,71 @@
+name: Propose a Pitfall
+description: Suggest a recurring failure mode and a bounded safeguard.
+title: "[Pitfall proposal]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A Pitfall should describe a recurring scientific reasoning failure, why it matters, and how to avoid it. It remains a proposal until reviewed and published in a stable release.
+  - type: input
+    id: title
+    attributes:
+      label: Proposed Pitfall title
+      placeholder: A concise failure-mode name
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: Failure mode
+      description: Describe the misleading reasoning pattern and the conditions in which it occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: safeguard
+    attributes:
+      label: Proposed safeguard
+      description: State the concrete check or reasoning behavior that prevents the failure.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Scientific rationale and public evidence
+      description: Link publications, datasets, or public examples showing why this safeguard is warranted.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, limitations, and uncertainty
+      description: State where the Pitfall applies and where the proposed safeguard may be too strong.
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: Related Rule IDs
+      description: List GP-#### IDs, or write "none known".
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Intended guidance layer
+      options:
+        - General
+        - Trait-specific (future catalog)
+        - Unsure
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Public contribution confirmations
+      options:
+        - label: I have the right to share this proposal and its evidence publicly.
+          required: true
+        - label: This proposal contains no credentials, patient data, private data, local paths, or runtime configuration.
+          required: true
+        - label: I understand that an issue is a proposal, and acceptance requires automated validation and independent scientific review.
+          required: true

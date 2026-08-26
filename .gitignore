@@ -9,7 +9,7 @@ data/
 .DS_Store
 Thumbs.db
 
-# Local Community Studio state. Published versions and active.json are tracked.
+# Legacy local Community Studio state. It is never part of the stable channel.
 bundle/draft.json
 bundle/draft.json.*.deleted
 bundle/draft.json.*.published

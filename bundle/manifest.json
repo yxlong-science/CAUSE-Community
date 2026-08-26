@@ -1,12 +1,18 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "apiVersion": "cause-inference/v1",
   "knowledgeApiVersion": "cause-inference-items/v1",
+  "provenanceApiVersion": "cause-inference-provenance/v1",
   "compilerVersion": 1,
-  "source": "builtin-baseline",
+  "releaseSequence": 1,
+  "generalVersion": "1.0.0",
+  "minAppVersion": "0.1.0",
+  "publishedAt": "2026-08-26T00:00:00.000Z",
+  "source": "official-general",
   "rulesSha256": "9f02ee10ed537aa7b5707fe75aafabbfe6bcdfc68e0729bdaed3a2a1e0df3f87",
   "examplesSha256": "25c9e6e45272b6c79d858974e2bc62fbfd533977af5d57240cec3d127d7e7ed2",
   "bundleSha256": "e37c1893ded9dc8568fb9f7cc865ef30aa29a385f65fd18e213fbebc05783c72",
+  "releaseSha256": "e378de6f8dad34bf4f4b728d104a5d928c17345f6aebda31259cc3499e6d71db",
   "knowledgeSha256": "1b4c59cd1ea2e0199fde58bc7dc19ec2232414c7ed4a2db29f68775a1fec60f1",
   "counts": {
     "principles": 10,
@@ -16,8 +22,25 @@
     "tombstones": 0
   },
   "files": {
-    "rules": "v2g_inference_rules.md",
-    "examples": "v2g_inference_examples.md",
-    "knowledge": "knowledge.json"
+    "rules": {
+      "filename": "v2g_inference_rules.md",
+      "bytes": 25382,
+      "sha256": "9f02ee10ed537aa7b5707fe75aafabbfe6bcdfc68e0729bdaed3a2a1e0df3f87"
+    },
+    "examples": {
+      "filename": "v2g_inference_examples.md",
+      "bytes": 23147,
+      "sha256": "25c9e6e45272b6c79d858974e2bc62fbfd533977af5d57240cec3d127d7e7ed2"
+    },
+    "knowledge": {
+      "filename": "knowledge.json",
+      "bytes": 46942,
+      "sha256": "9c7686a69264f8d5cf90ecec72f59233d00f07fcdd9f2c439b02ba48a022375c"
+    },
+    "provenance": {
+      "filename": "provenance.json",
+      "bytes": 2467,
+      "sha256": "72982ce19cf0f00f18193e5503b33b0d52a367b3b00098bb6e1342dff3ddeaf6"
+    }
   }
 }

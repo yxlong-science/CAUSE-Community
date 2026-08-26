@@ -1,72 +1,88 @@
 # Contributing to CAUSE Community
 
-CAUSE Community accepts scientific improvements to the reusable V2G Rules,
-Pitfalls, and Examples used by CAUSE.
+CAUSE Community accepts evidence-backed improvements to the reusable General
+Rules, Pitfalls, and Examples used in CAUSE V2G reasoning.
 
-## Choose one path
+General is intentionally read-only in the application. Contributors do not
+edit or activate official guidance directly.
 
-### Propose a change — no Git required
+## The simple contribution path
 
-Use the
-[scientific guidance proposal form](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-guidance.yml).
-Provide the proposed wording, public evidence, intended scope, and known
-limitations. A maintainer will triage the proposal and, when appropriate,
-prepare the structured version.
+Choose the matching GitHub form:
 
-### Submit a version — Community Studio or Git
+- [Propose a Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml)
+- [Propose an Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml)
+- [Propose a Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
+- [Comment on existing guidance](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
 
-1. Edit the structured items in Community Studio.
-2. Select **Publish & activate**. The dialog records the contributor, GitHub
-   profile, proposed independent reviewer, review statement, and release notes
-   in an immutable local version.
-3. Run `npm test` in this repository.
-4. Open one focused pull request using the repository template.
-5. Request review from a GitHub user other than the contributor. The actual
-   GitHub approval is the authoritative review record; names written into a
-   manifest do not replace it.
-6. Merge only after validation passes and the independent reviewer approves.
+No fork, branch, JSON editing, or command line is required. GitHub records the
+public identity and discussion. A maintainer may refine wording or scope before
+turning an accepted proposal into a pull request.
 
-Local activation lets an author test a candidate in CAUSE. It does not make the
-candidate official community guidance. Only a reviewed merge to `main` does.
+Submitting an issue does not make it active. The CAUSE client never downloads
+raw issues, pull-request branches, or unreviewed content.
 
-## Contribution requirements
+## Scientific requirements
 
-1. Keep each change scientific and reusable. Do not add runtime commands,
-   prompts, tool instructions, credentials, private data, or machine-specific
-   paths.
-2. Preserve existing IDs. IDs are never reused; removed guidance becomes
-   `retired` and retains a tombstone.
-3. Keep the structured `knowledge.json` and the two compiled Markdown files in
-   one atomic change.
-4. Explain the evidence and scope of the change in the pull request.
-5. Use two-person review. The contributor and independent reviewer must be
-   different GitHub users, and the reviewer must approve the pull request.
-6. Run `npm test` before opening a pull request.
+Every proposal must provide:
+
+1. the smallest reusable scientific change;
+2. public evidence supporting material claims;
+3. intended scope, limitations, and uncertainty;
+4. related or potentially conflicting item IDs when known;
+5. confirmation that the contributor has the right to share the material.
+
+Do not submit prompts, runtime commands, tool instructions, credentials,
+private data, patient-level data, local paths, or MCP configuration.
+
+## Maintainer release work
+
+Maintainers translate accepted proposals into structured items. They must:
+
+1. preserve every existing stable ID;
+2. assign new monotonically increasing IDs (`GP-####`, `PF-####`, or `EX-####`);
+3. keep `knowledge.json`, `provenance.json`, both compiled Markdown files,
+   `manifest.json`, and `releases.json` consistent;
+4. record accepted community origin in `provenance.json`, including the issue,
+   pull request, contributor profile, and release in which the item first appears;
+5. increase `releaseSequence` for every promoted stable release and update
+   `generalVersion` according to [VERSIONING.md](VERSIONING.md);
+6. run `npm test` and request review from a different GitHub user.
+
+The fixed runtime files remain:
+
+- `v2g_inference_rules.md` — active Rules plus active Pitfalls;
+- `v2g_inference_examples.md` — active Examples.
+
+Generate them with compiler v1. Never hand-edit them independently of
+`knowledge.json`. CI recompiles and byte-compares both files.
+
+## Review and acceptance
+
+Machines verify structure, deterministic compilation, hashes, file sizes,
+stable-index consistency, and traceability fields. A qualified person verifies
+scientific correctness, evidence quality, appropriate scope, and uncertainty.
+
+The contributor and independent reviewer must be different GitHub users. The
+reviewer must approve the exact pull-request commit after CI passes. New commits
+after approval require a fresh review.
+
+Only a reviewed state promoted by `releases.json` is official General guidance.
+Merge history is retained; rollback promotes a prior verified release rather
+than deleting scientific history.
 
 ## Content model
 
-- Principles use `GP-####` IDs.
+- Rules/Principles use `GP-####` IDs.
 - Pitfalls use `PF-####` IDs.
 - Examples/Patterns use `EX-####` IDs.
 - `KL-####` is reserved for legacy Lesson compatibility.
 
-Cross-references must point to active items. Titles and Markdown should be
-clear, bounded, and suitable for public scientific review.
+IDs are never reused. Retired items remain in structured knowledge with a
+tombstone. Active cross-references must point to active items.
 
-## Pull requests
+## License gate
 
-Keep pull requests focused. Include:
-
-- the scientific rationale;
-- supporting public references;
-- intended scope, limitations, and uncertainty;
-- the linked proposal issue, when one exists.
-
-GitHub records the pull-request author, requested reviewers, approvals, commits,
-and CI result. Do not copy those machine-verifiable facts into the description.
-
-Repository maintainers may request narrower scope, additional evidence, or
-clarification of uncertainty before merging.
-
-See [SUBMISSION_FLOW.md](SUBMISSION_FLOW.md) for the audit trail and recommended
-repository protections.
+The repository owner must choose an explicit repository/content license and
+document inbound contribution terms before third-party scientific text is
+merged. Issues may be discussed before that decision, but acceptance must wait.

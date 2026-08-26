@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yxlong-science/CAUSE-Community/blob/main/schema/cause-inference-manifest-v2.schema.json",
+  "title": "CAUSE General release manifest v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "apiVersion",
+    "knowledgeApiVersion",
+    "provenanceApiVersion",
+    "compilerVersion",
+    "releaseSequence",
+    "generalVersion",
+    "minAppVersion",
+    "publishedAt",
+    "source",
+    "rulesSha256",
+    "examplesSha256",
+    "bundleSha256",
+    "releaseSha256",
+    "knowledgeSha256",
+    "counts",
+    "files"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "apiVersion": { "const": "cause-inference/v1" },
+    "knowledgeApiVersion": { "const": "cause-inference-items/v1" },
+    "provenanceApiVersion": { "const": "cause-inference-provenance/v1" },
+    "compilerVersion": { "const": 1 },
+    "releaseSequence": { "type": "integer", "minimum": 1 },
+    "generalVersion": { "$ref": "#/$defs/semver" },
+    "minAppVersion": { "$ref": "#/$defs/semver" },
+    "publishedAt": { "type": "string", "format": "date-time" },
+    "source": { "enum": ["official-general", "community-reviewed"] },
+    "rulesSha256": { "$ref": "#/$defs/sha256" },
+    "examplesSha256": { "$ref": "#/$defs/sha256" },
+    "bundleSha256": { "$ref": "#/$defs/sha256" },
+    "releaseSha256": { "$ref": "#/$defs/sha256" },
+    "knowledgeSha256": { "$ref": "#/$defs/sha256" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principles", "pitfalls", "patterns", "lessons", "tombstones"],
+      "properties": {
+        "principles": { "type": "integer", "minimum": 0 },
+        "pitfalls": { "type": "integer", "minimum": 0 },
+        "patterns": { "type": "integer", "minimum": 0 },
+        "lessons": { "type": "integer", "minimum": 0 },
+        "tombstones": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules", "examples", "knowledge", "provenance"],
+      "properties": {
+        "rules": { "$ref": "#/$defs/file" },
+        "examples": { "$ref": "#/$defs/file" },
+        "knowledge": { "$ref": "#/$defs/file" },
+        "provenance": { "$ref": "#/$defs/file" }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "bytes", "sha256"],
+      "properties": {
+        "filename": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

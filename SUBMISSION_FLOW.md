@@ -1,116 +1,119 @@
-# Community submission flow
+# Community submission and stable release flow
 
-CAUSE Community uses one simple public entry point and one controlled release
-path:
+CAUSE Community separates proposing knowledge from publishing knowledge:
 
 ```text
-Proposal form → Community Studio candidate → pull request → CI → independent approval → merge
+Proposal issue
+   ↓ triage and public scientific discussion
+Maintainer release pull request
+   ↓ deterministic validation
+Independent GitHub approval
+   ↓ merge and stable-channel promotion
+CAUSE Sync Community
+   ↓ staged verification and atomic local activation
+New Task snapshot
 ```
 
 ## 1. Anyone can propose
 
-Open the
-[scientific guidance proposal form](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-guidance.yml).
-No fork, branch, command line, or JSON editing is required. The proposal must
-state the scientific change, public evidence, scope, and uncertainty. Never put
-credentials, patient data, private datasets, or local machine details in an
-issue.
+Use one focused form for a new [Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml),
+[Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml),
+or [Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml).
+Use the [comment form](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
+to question, correct, narrow, or propose retirement of an existing item.
 
-## 2. Community Studio creates the candidate
+The CAUSE application may prefill an item ID and observed General version, but
+the user sees and confirms the final GitHub issue before submission. CAUSE does
+not store a GitHub token merely to create an issue. The repository permits
+prefilled standard issues for this route; they remain proposals and never bypass
+the same triage and review requirements as structured forms.
 
-An editor applies an accepted proposal to stable structured item IDs. Selecting
-**Publish & activate** automatically saves the exact draft and creates an
-immutable, hash-verified version under `bundle/versions/`. Contributor and
-local-review attribution can be retained as version metadata, but those fields
-are not proof of GitHub identity or approval.
+## 2. Maintainers prepare accepted knowledge
 
-This activation is local. It allows the editor to test the candidate in CAUSE
-without granting it community-wide authority.
+An issue is never downloaded by CAUSE. A maintainer translates an accepted
+proposal into structured content, assigns or preserves stable IDs, and records
+its public origin in `bundle/provenance.json`.
 
-## 3. One pull request carries the release
+The release change includes, as one review unit:
 
-The pull request contains the new immutable version, the small active pointer,
-and the generated scientific artifacts as one atomic change. Its template asks
-only for information that cannot be derived from GitHub or the files:
+- `bundle/knowledge.json`;
+- `bundle/provenance.json`;
+- the two deterministically compiled Markdown files;
+- `bundle/manifest.json` with byte counts and SHA-256 hashes;
+- `releases.json` when the candidate is promoted to stable.
 
-- scientific rationale and public evidence;
-- scope, limitations, and uncertainty;
-- linked proposal issue.
+General cannot be edited or activated directly from Community Studio.
 
-GitHub already records the pull-request author, requested reviewers, approvals,
-commits, and timestamps. CI derives IDs and hashes from the candidate rather
-than asking the author to copy them into prose.
+## 3. CI proves internal consistency
 
-## 4. Machines verify structure; a person verifies science
+`npm test` performs dependency-free validation. It rejects:
 
-CI runs `npm test` and rejects broken hashes, invalid IDs or references,
-malformed manifests, unsafe hidden controls, and invalid active pointers.
-Scientific correctness is reviewed in the pull request. The reviewer must be a
-different GitHub user and must record approval through GitHub; a typed name or
-checkbox alone is not approval.
+- invalid or reused IDs and broken active references;
+- hidden text controls, oversized input, or malformed metadata;
+- provenance that does not cover every retained item;
+- community-accepted items without canonical issue, pull-request, and
+  contributor links, or a reviewed release without its merge commit;
+- Markdown that differs by even one byte from deterministic compiler v1;
+- incorrect byte counts, file hashes, bundle hashes, or release hashes;
+- a stable index that disagrees with its manifest.
 
-Any new commit after approval should dismiss the old approval and require a new
-review.
+CI establishes integrity and reproducibility, not scientific correctness.
 
-The standalone repository validator deliberately does not duplicate CAUSE's
-full `knowledge.json` to Markdown compiler. Community Studio compiles the pair
-when publishing and the CAUSE runtime recompiles and compares it when loading.
-Extracting that compiler into a shared, independently tested package is the
-remaining CI hardening step; until then, hand-written version directories must
-not be accepted.
+## 4. A different person reviews the science
 
-## 5. Merge is acceptance
+The independent reviewer examines the evidence, wording, scope, uncertainty,
+and downstream effect on V2G inference. They must be a different GitHub user
+from the contributor and approve the exact commit after CI passes. Stale
+approvals must be dismissed after any new commit.
 
-The merge commit binds the complete diff, contributor, reviewer, discussion,
-CI result, and timestamp. Only the reviewed state on `main` is official CAUSE
-Community guidance. Rollback changes the active pointer to an older immutable
-version; it never deletes or rewrites the rejected version or its history.
+For a reviewed release, public provenance records the proposal issue, reviewed
+pull request, merge commit, contributor and reviewer profiles. Because a merge
+commit does not exist until merge, stable promotion metadata may be completed
+in a small follow-up promotion change. The stable pointer must not advance
+until that traceability record is complete.
+
+## 5. Stable promotion is the acceptance event
+
+`releases.json` is the only client-facing channel pointer. Its
+`releaseSequence` always increases, while `generalVersion` communicates the
+scientific compatibility level. Paths are repository-relative; clients never
+execute or follow arbitrary URLs embedded in community content.
+
+The client fetches the index, verifies the raw manifest hash, stages all listed
+files, verifies their sizes and hashes, recompiles structured knowledge, and
+only then switches its local pointer. Any failure keeps the previous verified
+release. Raw issues, branches, and unmerged pull requests are never eligible.
+
+## Task reproducibility
+
+Before a new Agent Task starts, CAUSE may check whether a later stable General
+release exists. A user can sync and start or deliberately start with the
+currently verified release. Offline checks use the last verified release.
+
+Once a Task starts, its effective General and selected Trait-specific Skills
+are frozen into the Task snapshot. Running or resumed Tasks never change when
+Community is synchronized.
 
 ## Audit trail
 
 | Question | Authoritative record |
 | --- | --- |
-| Who proposed the change? | GitHub issue author and proposal history |
-| What changed? | Pull-request diff and stable item IDs |
-| Why did it change? | Rationale, evidence, scope, and discussion in the pull request |
-| Who authored the version? | Manifest attribution plus pull-request author/commits |
-| Who independently approved it? | GitHub review approval |
-| What exact content was approved? | Bundle/version SHA-256 and reviewed commit SHA |
-| Did automated checks pass? | GitHub Actions result on the reviewed commit |
-| When did it become official? | Merge commit on `main` |
-| How is it reversed? | A later reviewed pointer change; history remains intact |
+| Who proposed the change? | GitHub issue author and issue history |
+| What changed? | Stable item IDs and reviewed pull-request diff |
+| Why did it change? | Issue/PR rationale, evidence, scope, and discussion |
+| Who contributed it? | GitHub author plus `provenance.json` profile link |
+| Who approved it? | Independent GitHub review approval |
+| What exact bytes were released? | Manifest file descriptors and release SHA-256 |
+| When did it become official? | Stable `releaseSequence`, promotion commit, and merge history |
+| How is it reversed? | A later reviewed stable promotion; history remains intact |
 
 ## Required repository protections
 
-Before merging third-party content, the owner must also select an explicit
-repository/content license and document the inbound contribution terms. Until
-then, proposals can be discussed but third-party scientific text should not be
-merged.
+Before accepting third-party content, select a license and inbound contribution
+terms. Protect `main` by requiring:
 
-After at least one independent reviewer has been added, the repository owner
-should protect `main` with these settings:
-
-- require a pull request before merging;
-- require at least one approval and dismiss stale approvals;
-- require the `validate` status check and resolved conversations;
-- block force pushes and branch deletion;
-- prevent direct pushes except an explicitly documented emergency path.
-
-These settings enforce the process. Templates describe it but cannot enforce it
-on their own.
-
-## Target one-click Studio experience
-
-The next application step is a **Submit to Community** action shown after local
-publication. On first use it connects the contributor's GitHub identity, asks
-only for rationale, public evidence, and uncertainty, then automatically:
-
-1. verifies the just-published bundle;
-2. creates a `community/<short-version-sha>` branch;
-3. commits only `bundle/active.json` and that exact new version directory;
-4. pushes the branch and opens a prefilled pull request.
-
-It must never run `git add .`, include `draft.json` or mutation locks, stage
-research data, push directly to `main`, choose its own reviewer, or merge the
-pull request. GitHub authentication, CI, review request, and approval remain
-separate, visible steps.
+- pull requests and at least one approval;
+- dismissal of stale approvals;
+- the `validate` status check and resolved conversations;
+- blocked force pushes and branch deletion;
+- no direct push except a documented emergency process.

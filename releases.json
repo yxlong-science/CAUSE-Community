@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": "cause-community-releases/v1",
+  "channels": {
+    "stable": {
+      "releaseSequence": 1,
+      "generalVersion": "1.0.0",
+      "minAppVersion": "0.1.0",
+      "publishedAt": "2026-08-26T00:00:00.000Z",
+      "bundlePath": "bundle",
+      "manifestPath": "bundle/manifest.json",
+      "bundleSha256": "e37c1893ded9dc8568fb9f7cc865ef30aa29a385f65fd18e213fbebc05783c72",
+      "releaseSha256": "e378de6f8dad34bf4f4b728d104a5d928c17345f6aebda31259cc3499e6d71db",
+      "manifestSha256": "0692db3b8f2715ac122a1436de627e4f817591babe232b193335f369c948be31",
+      "provenance": {
+        "status": "official-baseline",
+        "issueUrl": null,
+        "pullRequestUrl": null,
+        "mergeCommit": null,
+        "contributor": null,
+        "contributorGithubUrl": null,
+        "reviewer": null,
+        "reviewerGithubUrl": null
+      }
+    }
+  }
+}

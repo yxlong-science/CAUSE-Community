@@ -1,0 +1,66 @@
+name: Comment on existing guidance
+description: Question, correct, narrow, or propose retirement of a published item.
+title: "[Guidance comment]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for an existing Rule, Example, or Pitfall. CAUSE may prefill the title with an item ID; please keep that ID. A comment never edits the stable release directly.
+  - type: input
+    id: item_id
+    attributes:
+      label: Published item ID
+      placeholder: GP-0001, PF-0002, or EX-0003
+    validations:
+      required: true
+  - type: input
+    id: observed_version
+    attributes:
+      label: General version or release sequence
+      description: Copy the value shown by CAUSE, or write "unknown".
+      placeholder: General 1.0.0 / release 1
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Comment type
+      options:
+        - Scientific correction
+        - Clarification or narrower scope
+        - Conflicting evidence
+        - Retirement request
+        - Citation or wording improvement
+        - Question
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: Comment or proposed correction
+      description: Identify the exact claim and explain the smallest change you recommend.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence
+      description: Link supporting or conflicting publications, DOIs, datasets, or stable public sources. Write "not applicable" only for a wording question.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Expected effect on V2G reasoning
+      description: Explain whether this changes scope, confidence, candidate ranking, or only presentation.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Public contribution confirmations
+      options:
+        - label: I have the right to share this comment and its evidence publicly.
+          required: true
+        - label: This issue contains no credentials, patient data, private data, local paths, or runtime configuration.
+          required: true

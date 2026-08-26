@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yxlong-science/CAUSE-Community/blob/main/schema/cause-community-releases-v1.schema.json",
+  "title": "CAUSE Community release channels",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "apiVersion", "channels"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "apiVersion": { "const": "cause-community-releases/v1" },
+    "channels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stable"],
+      "properties": {
+        "stable": { "$ref": "#/$defs/release" }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "nullableText": { "type": ["string", "null"] },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "releaseSequence",
+        "generalVersion",
+        "minAppVersion",
+        "publishedAt",
+        "bundlePath",
+        "manifestPath",
+        "bundleSha256",
+        "releaseSha256",
+        "manifestSha256",
+        "provenance"
+      ],
+      "properties": {
+        "releaseSequence": { "type": "integer", "minimum": 1 },
+        "generalVersion": { "$ref": "#/$defs/semver" },
+        "minAppVersion": { "$ref": "#/$defs/semver" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "bundlePath": { "const": "bundle" },
+        "manifestPath": { "const": "bundle/manifest.json" },
+        "bundleSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "releaseSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "manifestSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "issueUrl",
+            "pullRequestUrl",
+            "mergeCommit",
+            "contributor",
+            "contributorGithubUrl",
+            "reviewer",
+            "reviewerGithubUrl"
+          ],
+          "properties": {
+            "status": { "enum": ["official-baseline", "reviewed"] },
+            "issueUrl": { "$ref": "#/$defs/nullableText" },
+            "pullRequestUrl": { "$ref": "#/$defs/nullableText" },
+            "mergeCommit": { "$ref": "#/$defs/nullableText" },
+            "contributor": { "$ref": "#/$defs/nullableText" },
+            "contributorGithubUrl": { "$ref": "#/$defs/nullableText" },
+            "reviewer": { "$ref": "#/$defs/nullableText" },
+            "reviewerGithubUrl": { "$ref": "#/$defs/nullableText" }
+          }
+        }
+      }
+    }
+  }
+}

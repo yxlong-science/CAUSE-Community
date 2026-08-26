@@ -1,7 +1,11 @@
-# Immutable versions
+# Legacy immutable candidate versions
 
-Each published directory is named `community-<versionSha256>` and contains its
-manifest, structured knowledge, and paired compiled Markdown files.
+This directory is retained for backward compatibility with earlier Community
+Studio candidates named `community-<versionSha256>`. The validator continues to
+verify any such directory, but the CAUSE client does not select General through
+this directory or an `active.json` file.
 
-Published directories are immutable. This README keeps the empty versions
-root present before the first community release.
+The client-facing General release is the complete parent `bundle/` selected by
+the root `releases.json` stable channel. Future content-addressed release
+storage requires a versioned release-index contract; it must not reuse or
+silently reinterpret this legacy directory.

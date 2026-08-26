@@ -1,11 +1,19 @@
-# Bundle storage
+# General bundle
 
-The files in this directory are the synchronized CAUSE scientific baseline.
+This directory contains the current reviewed General scientific knowledge:
 
-Community Studio stores immutable releases under `versions/` and selects one
-with `active.json`. Local drafts and mutation locks are intentionally ignored.
-If `active.json` is absent, CAUSE falls back to its packaged, hash-verified
-built-in baseline.
+- `knowledge.json` is the structured source of truth;
+- `provenance.json` records the origin of every retained item;
+- `v2g_inference_rules.md` is compiler-generated Rules and Pitfalls;
+- `v2g_inference_examples.md` is compiler-generated Examples;
+- `manifest.json` binds the complete published set by size and SHA-256.
 
-Do not edit a published version directory. Create and review a new version
-instead.
+Do not hand-edit one Markdown file in isolation. Run `npm test`; validation
+recompiles structured knowledge and requires byte-for-byte equality.
+
+`releases.json` at repository root is the client-facing stable pointer. A
+release is not official merely because files exist here: the index, integrity
+checks, independent review, and GitHub history must all agree.
+
+The two Markdown filenames are fixed compatibility paths used by the PI
+`SKILL.md` and must not be renamed.

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yxlong-science/CAUSE-Community/blob/main/schema/cause-inference-provenance-v1.schema.json",
+  "title": "CAUSE inference item provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "apiVersion", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "apiVersion": { "const": "cause-inference-provenance/v1" },
+    "items": {
+      "type": "object",
+      "propertyNames": { "pattern": "^(GP|PF|EX|KL)-[0-9]{4}$" },
+      "additionalProperties": { "$ref": "#/$defs/itemProvenance" }
+    }
+  },
+  "$defs": {
+    "generalVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "githubProfile": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+    },
+    "itemProvenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "introducedInGeneralVersion"],
+          "properties": {
+            "origin": { "const": "official-general" },
+            "introducedInGeneralVersion": { "$ref": "#/$defs/generalVersion" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origin",
+            "introducedInGeneralVersion",
+            "issueUrl",
+            "pullRequestUrl",
+            "contributorGithubUrl"
+          ],
+          "properties": {
+            "origin": { "const": "community-accepted" },
+            "introducedInGeneralVersion": { "$ref": "#/$defs/generalVersion" },
+            "issueUrl": {
+              "type": "string",
+              "pattern": "^https://github\\.com/yxlong-science/CAUSE-Community/issues/[1-9][0-9]*$"
+            },
+            "pullRequestUrl": {
+              "type": "string",
+              "pattern": "^https://github\\.com/yxlong-science/CAUSE-Community/pull/[1-9][0-9]*$"
+            },
+            "contributorGithubUrl": { "$ref": "#/$defs/githubProfile" }
+          }
+        }
+      ]
+    }
+  }
+}

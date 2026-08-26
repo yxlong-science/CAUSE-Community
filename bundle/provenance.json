@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": "cause-inference-provenance/v1",
+  "items": {
+    "GP-0001": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0002": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0003": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0004": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0005": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0006": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0007": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0008": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0009": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "GP-0010": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0001": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0002": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0003": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0004": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0005": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0006": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0007": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0008": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0009": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0010": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0011": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "PF-0012": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "EX-0001": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "EX-0002": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "EX-0003": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "EX-0004": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" },
+    "EX-0005": { "origin": "official-general", "introducedInGeneralVersion": "1.0.0" }
+  }
+}
