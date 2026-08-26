@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yxlong-science/CAUSE-Community/blob/main/schema/cause-trait-specific-skills-catalog-v1.schema.json",
+  "title": "CAUSE Trait-specific Skills catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "apiVersion",
+    "catalogVersion",
+    "updatedAt",
+    "skills"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "apiVersion": { "const": "cause-trait-specific-skills-catalog/v1" },
+    "catalogVersion": { "$ref": "#/$defs/semver" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "skills": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/skill" }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "skillId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "traitClassId": {
+      "enum": [
+        "disease-disorder",
+        "body-size-morphology",
+        "molecular-cellular-measurement",
+        "physiological-biological-process",
+        "behavior-cognition-exposure",
+        "treatment-response-outcome",
+        "other-mixed-trait"
+      ]
+    },
+    "traitScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preferredLabel",
+        "accession",
+        "termUrl",
+        "ontologyVersion",
+        "applicability",
+        "scopeRationale"
+      ],
+      "properties": {
+        "preferredLabel": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "accession": { "type": "string", "pattern": "^EFO:[0-9]{7}$" },
+        "termUrl": {
+          "type": "string",
+          "pattern": "^http://www\\.ebi\\.ac\\.uk/efo/EFO_[0-9]{7}$"
+        },
+        "ontologyVersion": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "applicability": { "enum": ["exact", "include-descendants"] },
+        "scopeRationale": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimumGeneralSkillsVersion", "maximumGeneralSkillsVersion"],
+      "properties": {
+        "minimumGeneralSkillsVersion": { "$ref": "#/$defs/semver" },
+        "maximumGeneralSkillsVersion": {
+          "oneOf": [
+            { "$ref": "#/$defs/semver" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issueUrl",
+        "pullRequestUrl",
+        "mergeCommit",
+        "contributorGithubUrl",
+        "reviewerGithubUrl"
+      ],
+      "properties": {
+        "issueUrl": {
+          "type": "string",
+          "pattern": "^https://github\\.com/yxlong-science/CAUSE-Community/issues/[1-9][0-9]*$"
+        },
+        "pullRequestUrl": {
+          "type": "string",
+          "pattern": "^https://github\\.com/yxlong-science/CAUSE-Community/pull/[1-9][0-9]*$"
+        },
+        "mergeCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "contributorGithubUrl": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "reviewerGithubUrl": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skillId",
+        "name",
+        "description",
+        "status",
+        "currentVersion",
+        "publishedAt",
+        "traitClassHints",
+        "traitScope",
+        "generalSkillsCompatibility",
+        "manifestPath",
+        "manifestSha256",
+        "provenance"
+      ],
+      "properties": {
+        "skillId": { "$ref": "#/$defs/skillId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "status": { "enum": ["published", "retired"] },
+        "currentVersion": { "$ref": "#/$defs/semver" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "traitClassHints": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/traitClassId" }
+        },
+        "traitScope": { "$ref": "#/$defs/traitScope" },
+        "generalSkillsCompatibility": { "$ref": "#/$defs/compatibility" },
+        "manifestPath": {
+          "type": "string",
+          "pattern": "^trait-specific-skills/skills/[a-z0-9]+(?:-[a-z0-9]+)*/versions/(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)/manifest\\.json$"
+        },
+        "manifestSha256": { "$ref": "#/$defs/sha256" },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    }
+  }
+}

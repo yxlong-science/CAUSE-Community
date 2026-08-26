@@ -1,24 +1,25 @@
-name: Comment on existing guidance
-description: Question, correct, narrow, or propose retirement of a published item.
-title: "[Guidance comment]: "
+name: Comment on General Skills
+description: Question, correct, narrow, or suggest retirement of published General Skills content.
+title: "[General Skills Comment]: "
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form for an existing Rule, Example, or Pitfall. CAUSE may prefill the title with an item ID; please keep that ID. A comment never edits the stable release directly.
+        General Skills are official and loaded for every Task. This Comment does not edit a release directly. Maintainers may convert an accepted Comment into an independently reviewed later General Skills release. Use the Trait-specific Add forms for new Trait-scoped content.
   - type: input
     id: item_id
     attributes:
-      label: Published item ID
-      placeholder: GP-0001, PF-0002, or EX-0003
+      label: Published General Skills item ID
+      description: Enter the Rule, Example, or Pitfall ID. For a release-wide concern, write "General Skills overall".
+      placeholder: GP-0001, PF-0002, EX-0003, or General Skills overall
     validations:
       required: true
   - type: input
     id: observed_version
     attributes:
-      label: General version or release sequence
-      description: Copy the value shown by CAUSE, or write "unknown".
-      placeholder: General 0.1.0 / release 2
+      label: General Skills version or release sequence
+      description: Copy the value shown by CAUSE or the GitHub Release.
+      placeholder: General Skills 0.1.0 / release sequence 2
     validations:
       required: true
   - type: dropdown
@@ -29,7 +30,7 @@ body:
         - Scientific correction
         - Clarification or narrower scope
         - Conflicting evidence
-        - Retirement request
+        - Retirement suggestion
         - Citation or wording improvement
         - Question
     validations:
@@ -45,22 +46,22 @@ body:
     id: evidence
     attributes:
       label: Public evidence
-      description: Link supporting or conflicting publications, DOIs, datasets, or stable public sources. Write "not applicable" only for a wording question.
+      description: Link publications, DOIs, datasets, or stable public sources. Write "not applicable" only for a wording question.
     validations:
       required: true
   - type: textarea
     id: impact
     attributes:
-      label: Expected effect on V2G reasoning
-      description: Explain whether this changes scope, confidence, candidate ranking, or only presentation.
+      label: Expected effect on V2G inference
+      description: Explain whether this changes applicability, confidence, candidate ranking, or only presentation.
     validations:
       required: true
   - type: checkboxes
     id: confirmations
     attributes:
-      label: Public contribution confirmations
+      label: Public co-creation confirmations
       options:
-        - label: I have the right to share this comment and its evidence publicly.
+        - label: I have the right to share this Comment and its evidence publicly.
           required: true
-        - label: This issue contains no credentials, patient data, private data, local paths, or runtime configuration.
+        - label: This submission contains no credentials, patient data, private data, local paths, MCP configuration, or runtime instructions.
           required: true

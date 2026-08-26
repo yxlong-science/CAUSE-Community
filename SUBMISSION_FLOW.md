@@ -1,40 +1,56 @@
-# Community submission and stable release flow
+# CAUSE Community co-creation and publication flow
 
-CAUSE Community separates proposing knowledge from publishing knowledge:
+CAUSE Community separates public co-creation from publication into CAUSE V2G
+Inference Skills.
 
 ```text
-Proposal issue
+General Skills Comment or Trait-specific Skills Add submission
    ↓ triage and public scientific discussion
-Maintainer release pull request
+Maintainer publication pull request
    ↓ deterministic validation
 Independent GitHub approval
-   ↓ merge and stable-channel promotion
+   ↓ merge and versioned publication
 CAUSE Sync Community
-   ↓ staged verification and atomic local activation
-New Task snapshot
+   ↓ staged verification and local catalog update
+New Task selects and pins exact Skill versions
 ```
 
-## 1. Anyone can propose
+## 1. Anyone can co-create
 
-Use one focused form for a new [Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml),
+General Skills are official and loaded for every Task. Use
+[Comment on General Skills](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
+to question, correct, narrow, or suggest retirement of a published General
+Skills Rule, Example, or Pitfall.
+
+Trait-specific Skills are selected as needed. Use a structured form to
+[Add a Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml),
 [Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml),
-or [Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml).
-Use the [comment form](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
-to question, correct, narrow, or propose retirement of an existing item.
+or [Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
+to an existing or proposed new Trait-specific Skill.
 
-The CAUSE application may prefill an item ID and observed General version, but
-the user sees and confirms the final GitHub issue before submission. CAUSE does
-not store a GitHub token merely to create an issue. The repository permits
-prefilled standard issues for this route; they remain proposals and never bypass
-the same triage and review requirements as structured forms.
+Every Trait-specific Add submission records its EFO Trait scope. The user sees
+and confirms the final GitHub issue under their own GitHub identity. CAUSE does
+not store a GitHub token merely to create an issue.
 
-## 2. Maintainers prepare accepted knowledge
+## 2. Trait scope is reviewed before content
+
+Maintainers first verify that the submission contains:
+
+- EFO preferred label, accession, canonical term URL, and ontology version;
+- `exact` or `include-descendants` applicability;
+- a scope rationale using the smallest reusable EFO concept;
+- an existing Trait-specific Skill ID or proposed new Skill name.
+
+The Task-page Trait class is not accepted as a substitute for Trait scope. A
+submission with an ambiguous or over-broad Trait scope is returned for
+clarification before scientific review.
+
+## 3. Maintainers prepare accepted Skills
 
 An issue is never downloaded by CAUSE. A maintainer translates an accepted
-proposal into structured content, assigns or preserves stable IDs, and records
-its public origin in `bundle/provenance.json`.
+submission into structured content and records its public origin.
 
-The release change includes, as one review unit:
+For a General Skills release, the pull request keeps this set atomic:
 
 - `bundle/knowledge.json`;
 - `bundle/provenance.json`;
@@ -42,78 +58,82 @@ The release change includes, as one review unit:
 - `bundle/manifest.json` with byte counts and SHA-256 hashes;
 - `releases.json` when the candidate is promoted to stable.
 
-General cannot be edited or activated directly from Community Studio.
+For a Trait-specific Skill version, the pull request keeps the Skill manifest,
+content, provenance, Trait scope, and `trait-specific-skills/catalog.json`
+entry atomic.
 
-## 3. CI proves internal consistency
+General Skills cannot be directly edited or activated from the CAUSE Community
+page.
 
-`npm test` performs dependency-free validation. It rejects:
+## 4. CI proves internal consistency
 
-- invalid or reused IDs and broken active references;
-- hidden text controls, oversized input, or malformed metadata;
-- provenance that does not cover every retained item;
-- community-accepted items without canonical issue, pull-request, and
-  contributor links, or a reviewed release without its merge commit;
-- Markdown that differs by even one byte from deterministic compiler v1;
-- incorrect byte counts, file hashes, bundle hashes, or release hashes;
-- a stable index that disagrees with its manifest.
+`npm test` validates the existing General Skills v0.1.0 compatibility contract.
+It rejects invalid or reused IDs, broken references, incomplete provenance,
+non-deterministic Markdown, incorrect hashes, and a stable index that disagrees
+with its manifest.
+
+Trait-specific publication must additionally validate the catalog entry,
+immutable Trait scope, Skill manifest, content hashes, and provenance before the
+catalog can point to that version.
 
 CI establishes integrity and reproducibility, not scientific correctness.
 
-## 4. A different person reviews the science
+## 5. A different person reviews the science
 
-The independent reviewer examines the evidence, wording, scope, uncertainty,
+The independent reviewer examines evidence, wording, Trait scope, uncertainty,
 and downstream effect on V2G inference. They must be a different GitHub user
 from the contributor and approve the exact commit after CI passes. Stale
 approvals must be dismissed after any new commit.
 
-For a reviewed release, public provenance records the proposal issue, reviewed
-pull request, merge commit, contributor and reviewer profiles. Because a merge
-commit does not exist until merge, stable promotion metadata may be completed
-in a small follow-up promotion change. The stable pointer must not advance
-until that traceability record is complete.
+Public provenance records the submission issue, reviewed pull request, merge
+commit, contributor profile, reviewer profile, and first published version.
 
-## 5. Stable promotion is the acceptance event
+## 6. Publication is the acceptance event
 
-`releases.json` is the only client-facing channel pointer. Its
+For General Skills, `releases.json` is the client-facing stable pointer. Its
 `releaseSequence` always increases, while `generalVersion` communicates the
-scientific compatibility level. Paths are repository-relative; clients never
-execute or follow arbitrary URLs embedded in community content.
+scientific compatibility level.
 
-The client fetches the index, verifies the raw manifest hash, stages all listed
-files, verifies their sizes and hashes, recompiles structured knowledge, and
-only then switches its local pointer. Any failure keeps the previous verified
-release. Raw issues, branches, and unmerged pull requests are never eligible.
+For Trait-specific Skills, `trait-specific-skills/catalog.json` lists only
+reviewed, published Skill versions and their immutable Trait scope. Raw issues,
+branches, and unmerged pull requests are never eligible.
+
+## Sync Community
+
+Sync Community checks and updates two sources:
+
+1. the latest reviewed General Skills release;
+2. the published Trait-specific Skills catalog.
+
+It does not automatically load every Trait-specific Skill. A user explicitly
+selects the needed Skills before starting a Task. The client stages downloads,
+verifies paths, sizes, hashes, schemas, and supported app versions, then updates
+its local verified catalog atomically. Any failure preserves the prior verified
+state.
 
 ## Task reproducibility
 
-Before a new Agent Task starts, CAUSE may check whether a later stable General
-release exists. A user can sync and start or deliberately start with the
-currently verified release. Offline checks use the last verified release.
-
-Once a Task starts, its effective General and selected Trait-specific Skills
-are frozen into the Task snapshot. Running or resumed Tasks never change when
-Community is synchronized.
+Every new Agent Task starts with General Skills and may add selected
+Trait-specific Skills. At launch, CAUSE records the exact version and integrity
+hash of every Skill used. Running or resumed Tasks never change when Community
+is synchronized.
 
 ## Audit trail
 
 | Question | Authoritative record |
 | --- | --- |
-| Who proposed the change? | GitHub issue author and issue history |
-| What changed? | Stable item IDs and reviewed pull-request diff |
+| Who submitted the change? | GitHub issue author and issue history |
+| What changed? | Stable IDs and reviewed pull-request diff |
+| What Trait scope applies? | Published EFO metadata and applicability mode |
 | Why did it change? | Issue/PR rationale, evidence, scope, and discussion |
-| Who contributed it? | GitHub author plus `provenance.json` profile link |
 | Who approved it? | Independent GitHub review approval |
-| What exact bytes were released? | Manifest file descriptors and release SHA-256 |
-| When did it become official? | Stable `releaseSequence`, promotion commit, and merge history |
-| How is it reversed? | A later reviewed stable promotion; history remains intact |
+| What exact bytes were published? | Manifest descriptors and SHA-256 hashes |
+| Which Skills did a Task use? | Task snapshot of Skill IDs, versions, and hashes |
+| How is it reversed? | A later reviewed publication; history remains intact |
 
 ## Required repository protections
 
 Before accepting third-party content, select a license and inbound contribution
-terms. Protect `main` by requiring:
-
-- pull requests and at least one approval;
-- dismissal of stale approvals;
-- the `validate` status check and resolved conversations;
-- blocked force pushes and branch deletion;
-- no direct push except a documented emergency process.
+terms. Protect `main` by requiring pull requests, at least one independent
+approval, the validation check, resolved conversations, and dismissal of stale
+approvals. Block force pushes, branch deletion, and undocumented direct pushes.

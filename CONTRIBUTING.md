@@ -1,30 +1,62 @@
 # Contributing to CAUSE Community
 
-CAUSE Community accepts evidence-backed improvements to the reusable General
-Rules, Pitfalls, and Examples used in CAUSE V2G reasoning.
+CAUSE Community is the public co-creation home for the Rules, Examples, and
+Pitfalls that make up CAUSE V2G Inference Skills.
 
-General is intentionally read-only in the application. Contributors do not
-edit or activate official guidance directly.
+## Choose the correct contribution path
 
-## The simple contribution path
+### Comment on General Skills
 
-Choose the matching GitHub form:
+General Skills are official, versioned, and loaded for every Task. They are not
+directly editable through CAUSE Community. Use
+[Comment on General Skills](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
+to question, correct, narrow, or suggest retirement of a published General
+Skills Rule, Example, or Pitfall.
 
-- [Propose a Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml)
-- [Propose an Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml)
-- [Propose a Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
-- [Comment on existing guidance](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
+### Add to Trait-specific Skills
 
-No fork, branch, JSON editing, or command line is required. GitHub records the
-public identity and discussion. A maintainer may refine wording or scope before
-turning an accepted proposal into a pull request.
+Trait-specific Skills are loaded only when selected for a Task. Use one focused
+form to co-create a candidate item:
 
-Submitting an issue does not make it active. The CAUSE client never downloads
+- [Add a Trait-specific Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml)
+- [Add a Trait-specific Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml)
+- [Add a Trait-specific Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
+
+Each form requires a Trait scope and a target existing or new Trait-specific
+Skill. No fork, branch, JSON editing, or command line is required. GitHub records
+the public identity and discussion.
+
+CAUSE may open a prefilled standard issue containing the same required fields.
+The contributor must inspect and submit it using their own GitHub identity.
+Incomplete free-form issues are returned for clarification and cannot enter a
+published catalog.
+
+An issue is a co-creation proposal, not an active Skill. CAUSE never downloads
 raw issues, pull-request branches, or unreviewed content.
+
+## Define the Trait scope
+
+The broad **Trait class** on the Task page only prefilters relevant Skills. It
+does not define scientific applicability.
+
+A Trait-specific Add submission must provide:
+
+1. EFO preferred label;
+2. EFO accession;
+3. canonical EFO term URL;
+4. EFO ontology version or release date;
+5. applicability mode: `exact` or `include-descendants`;
+6. a rationale explaining why this is the smallest reusable Trait scope;
+7. an existing Trait-specific Skill ID or a proposed new Skill name.
+
+Use the most specific reusable EFO concept for which the submitted content is
+valid. Use `exact` when it applies only to that term. Use
+`include-descendants` only when it remains valid for the term and all of its EFO
+descendants.
 
 ## Scientific requirements
 
-Every proposal must provide:
+Every Comment or Add submission must provide:
 
 1. the smallest reusable scientific change;
 2. public evidence supporting material claims;
@@ -35,51 +67,62 @@ Every proposal must provide:
 Do not submit prompts, runtime commands, tool instructions, credentials,
 private data, patient-level data, local paths, or MCP configuration.
 
-## Maintainer release work
+## Maintainer publication work
 
-Maintainers translate accepted proposals into structured items. They must:
+Maintainers translate accepted submissions into versioned Skills. They must:
 
-1. preserve every existing stable ID;
-2. assign new monotonically increasing IDs (`GP-####`, `PF-####`, or `EX-####`);
-3. keep `knowledge.json`, `provenance.json`, both compiled Markdown files,
-   `manifest.json`, and `releases.json` consistent;
-4. record accepted community origin in `provenance.json`, including the issue,
-   pull request, contributor profile, and release in which the item first appears;
-5. increase `releaseSequence` for every promoted stable release and update
-   `generalVersion` according to [VERSIONING.md](VERSIONING.md);
-6. run `npm test` and request review from a different GitHub user.
+1. preserve all published General Skills item IDs and Trait-specific Skill IDs;
+2. keep every published Trait scope immutable within a Skill version;
+3. record the issue, pull request, contributor profile, reviewer profile, and
+   publication version;
+4. keep structured content, compiled files, manifests, and indexes atomic;
+5. run `npm test` and request review from a different GitHub user.
 
-The fixed runtime files remain:
+For the General Skills v0.1.0 compatibility contract, maintainers must also:
 
-- `v2g_inference_rules.md` — active Rules plus active Pitfalls;
-- `v2g_inference_examples.md` — active Examples.
+1. assign new monotonically increasing IDs (`GP-####`, `PF-####`, or
+   `EX-####`);
+2. keep `bundle/knowledge.json`, `bundle/provenance.json`, both compiled
+   Markdown files, `bundle/manifest.json`, and `releases.json` consistent;
+3. increase `releaseSequence` for every promoted General Skills release and
+   update `generalVersion` according to [VERSIONING.md](VERSIONING.md).
+
+The fixed General Skills runtime files remain:
+
+- `v2g_inference_rules.md` — active General Rules plus active General Pitfalls;
+- `v2g_inference_examples.md` — active General Examples.
 
 Generate them with compiler v1. Never hand-edit them independently of
-`knowledge.json`. CI recompiles and byte-compares both files.
+`bundle/knowledge.json`.
 
 ## Review and acceptance
 
 Machines verify structure, deterministic compilation, hashes, file sizes,
-stable-index consistency, and traceability fields. A qualified person verifies
-scientific correctness, evidence quality, appropriate scope, and uncertainty.
+index consistency, and traceability fields. A qualified person verifies
+scientific correctness, evidence quality, Trait scope, uncertainty, and the
+effect on V2G inference.
 
 The contributor and independent reviewer must be different GitHub users. The
 reviewer must approve the exact pull-request commit after CI passes. New commits
 after approval require a fresh review.
 
-Only a reviewed state promoted by `releases.json` is official General guidance.
-Merge history is retained; rollback promotes a prior verified release rather
-than deleting scientific history.
+Merge history is retained. Rollback publishes a later reviewed version that
+points back to a verified scientific state; it never deletes history.
 
-## Content model
+## Stable identities
 
-- Rules/Principles use `GP-####` IDs.
+Within General Skills:
+
+- Rules use `GP-####` IDs.
 - Pitfalls use `PF-####` IDs.
-- Examples/Patterns use `EX-####` IDs.
-- `KL-####` is reserved for legacy Lesson compatibility.
+- Examples use `EX-####` IDs.
+- `KL-####` is reserved for legacy compatibility.
 
 IDs are never reused. Retired items remain in structured knowledge with a
 tombstone. Active cross-references must point to active items.
+
+Trait-specific Skill IDs are repository-wide stable slugs. Each published Skill
+version carries its own immutable Trait scope and content manifest.
 
 ## License gate
 

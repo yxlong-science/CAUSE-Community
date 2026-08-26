@@ -1,66 +1,87 @@
-name: Propose a Rule
-description: Suggest a reusable reasoning rule for independent scientific review.
-title: "[Rule proposal]: "
+name: Add a Trait-specific Rule
+description: Co-create a Rule for an existing or new Trait-specific Skill.
+title: "[Trait-specific Rule]: "
 body:
   - type: markdown
     attributes:
       value: |
-        This form proposes guidance; it does not change General immediately. Accepted proposals are converted into a reviewed pull request and become available only in a signed-off stable release. Do not include patient data, credentials, private datasets, local paths, or runtime instructions.
+        This Add submission can create or extend a Trait-specific Skill. It cannot change General Skills. The submission remains a public proposal until independently reviewed, validated, and published. Do not include patient data, credentials, private datasets, local paths, MCP configuration, or runtime instructions.
+  - type: textarea
+    id: efo_term
+    attributes:
+      label: EFO Trait term
+      description: Provide all four values exactly as shown by EFO/OLS. This is the Trait scope, not the broad Trait class selected on the Task page.
+      placeholder: |
+        Preferred label:
+        Accession: EFO:0000000
+        Canonical term URL: http://www.ebi.ac.uk/efo/EFO_0000000
+        EFO ontology version or release date:
+    validations:
+      required: true
+  - type: dropdown
+    id: applicability
+    attributes:
+      label: Trait scope applicability
+      description: Choose include-descendants only if the Rule remains valid for the selected EFO term and all of its descendants.
+      options:
+        - Exact trait only
+        - Trait and descendants
+    validations:
+      required: true
+  - type: textarea
+    id: scope_rationale
+    attributes:
+      label: Trait scope rationale
+      description: Explain why this is the most specific reusable EFO concept and where the Rule does not apply.
+    validations:
+      required: true
+  - type: dropdown
+    id: target_skill_type
+    attributes:
+      label: Target Trait-specific Skill
+      options:
+        - Add to an existing Trait-specific Skill
+        - Create a new Trait-specific Skill
+    validations:
+      required: true
+  - type: input
+    id: target_skill
+    attributes:
+      label: Existing Skill ID or proposed new Skill name
+      description: Enter the published skillId for an existing Skill, or a concise proposed name for a new Skill.
+      placeholder: crohns-disease-v2g or Crohn's disease V2G
+    validations:
+      required: true
   - type: input
     id: title
     attributes:
-      label: Proposed Rule title
+      label: Rule title
       placeholder: A short, specific, reusable title
     validations:
       required: true
   - type: textarea
-    id: wording
+    id: rule
     attributes:
-      label: Proposed Rule
-      description: State the exact reasoning guidance you want CAUSE to follow.
-      placeholder: Write the smallest reusable scientific rule.
+      label: Rule
+      description: State the exact V2G inference behavior the Trait-specific Skill should apply.
+      placeholder: Write the smallest reusable scientific Rule.
     validations:
       required: true
   - type: textarea
-    id: evidence
+    id: evidence_and_boundaries
     attributes:
-      label: Scientific rationale and public evidence
-      description: Explain why the Rule is justified and link publications, DOIs, datasets, or stable public sources.
-    validations:
-      required: true
-  - type: textarea
-    id: scope
-    attributes:
-      label: Scope, limitations, and uncertainty
-      description: State when the Rule applies, when it does not, and what evidence could change it.
-    validations:
-      required: true
-  - type: input
-    id: related
-    attributes:
-      label: Related or potentially conflicting item IDs
-      description: List GP-####, PF-####, or EX-#### IDs, or write "none known".
-      placeholder: GP-0003, PF-0007
-    validations:
-      required: true
-  - type: dropdown
-    id: layer
-    attributes:
-      label: Intended guidance layer
-      options:
-        - General
-        - Trait-specific (future catalog)
-        - Unsure
+      label: Public evidence, limitations, uncertainty, and related items
+      description: Link publications, DOIs, datasets, or stable public sources; state confidence boundaries; and list related or conflicting IDs, or "none known".
     validations:
       required: true
   - type: checkboxes
     id: confirmations
     attributes:
-      label: Public contribution confirmations
+      label: Public co-creation confirmations
       options:
-        - label: I have the right to share this proposal and its evidence publicly.
+        - label: I have the right to share this Rule and its evidence publicly.
           required: true
-        - label: This proposal contains no credentials, patient data, private data, local paths, or runtime configuration.
+        - label: This submission contains no credentials, patient data, private data, local paths, MCP configuration, or runtime instructions.
           required: true
-        - label: I understand that an issue is a proposal, and acceptance requires automated validation and independent scientific review.
+        - label: I understand that this Add submission is not an active Skill until independently reviewed, validated, and published.
           required: true

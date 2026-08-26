@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Public scientific knowledge bundles for CAUSE",
+  "description": "Public co-creation and versioning for CAUSE V2G Inference Skills",
   "scripts": {
-    "validate": "node scripts/validate.mjs",
-    "test": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs && node scripts/validate-trait-catalog.mjs",
+    "test": "node scripts/validate.mjs && node scripts/validate-trait-catalog.mjs"
   }
 }

@@ -615,5 +615,5 @@ validateReleaseIndex(repoReal, baseline);
 console.log(`CAUSE Community baseline valid: ${baseline.bundleSha256}`);
 console.log(`Items: ${baseline.counts.principles} principles, ${baseline.counts.pitfalls} pitfalls, ${baseline.counts.patterns} patterns, ${baseline.counts.lessons} lessons, ${baseline.counts.tombstones} tombstones`);
 console.log(`Immutable community versions valid: ${validVersions.size}`);
-console.log(`Stable General ${baseline.manifest.generalVersion} (release sequence ${baseline.manifest.releaseSequence}) is client-sync ready.`);
+console.log(`Stable General Skills ${baseline.manifest.generalVersion} (release sequence ${baseline.manifest.releaseSequence}) is client-sync ready.`);
 console.log('Integrity scope: structured knowledge is deterministically recompiled and byte-compared with both fixed runtime Markdown files.');

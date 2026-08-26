@@ -1,66 +1,120 @@
 # <img src="./assets/cause-community-lockup.svg" alt="CAUSE Community — Community-driven AI-co-scientist Unified Selection of Effectors" width="560">
 
-CAUSE Community is the public, independently versioned home for the reviewed
-scientific knowledge that guides CAUSE variant-to-gene (V2G) reasoning.
+CAUSE Community is the public co-creation and independently versioned home for
+CAUSE **V2G Inference Skills**.
 
-It is physically separate from the CAUSE application, runtime state, MCP
-configuration, credentials, and research outputs. This repository contains
-scientific guidance only.
+CAUSE uses two complementary types of Skills:
 
-## What users do
+- **General Skills** contain the official Rules, Examples, and Pitfalls loaded
+  for every Task.
+- **Trait-specific Skills** contain reviewed Rules, Examples, and Pitfalls for
+  a defined Trait scope and are loaded only when selected.
 
-The CAUSE Community page is a read-only view of the current General Rules,
-Examples, and Pitfalls. Users can:
-
-- propose a [Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml),
-  [Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml),
-  or [Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml);
-- [comment on or correct published guidance](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml);
-- use **Sync Community** in CAUSE to install the latest reviewed stable release.
-
-CAUSE may open a prefilled standard issue from its Add or Comment action so the
-user can inspect and submit it with their own GitHub identity. Blank issues are
-enabled specifically for that application route; maintainers triage them under
-the same proposal-only policy as the structured forms.
-
-An issue is a proposal, not executable guidance. Only independently reviewed,
-validated content promoted through `releases.json` is available to CAUSE.
-
-## Stable sync contract
+For each Task, CAUSE combines the General Skills with zero or more selected
+Trait-specific Skills and records the exact versions used.
 
 ```text
-GitHub issue
-    ↓ scientific review and maintainer preparation
-Reviewed pull request
-    ↓ deterministic compiler + integrity CI
-Stable release index (`releases.json`)
-    ↓ staged download, hash verification, atomic local activation
-New CAUSE Task snapshot
+General Skills + selected Trait-specific Skills
+                         ↓
+            Task V2G Inference Skills
 ```
 
-`releases.json` exposes one deliberately small `stable` channel. It carries a
-monotonic `releaseSequence`, semantic `generalVersion`, `minAppVersion`, only
-repository-relative paths, release hashes, and review provenance. CAUSE stages
-all files, validates them, and changes its local pointer only after every check
-passes. A failed or offline sync leaves the last verified local release intact.
+This repository is physically separate from the CAUSE application, runtime
+state, MCP configuration, credentials, and research outputs. It contains only
+versioned V2G Inference Skills and their review records.
 
-Running and resumed Tasks stay pinned to their original General release. A
-sync affects only subsequently started Tasks.
+## Co-create with CAUSE Community
+
+### General Skills
+
+The official General Skills are published as reviewed releases. They are not
+edited directly through the CAUSE application. Anyone can
+[Comment on General Skills](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
+to question, correct, narrow, or suggest retirement of a published General
+Skills Rule,
+Example, or Pitfall. Maintainers decide whether an accepted Comment belongs in
+a later General Skills release.
+
+### Trait-specific Skills
+
+Anyone can add a candidate Trait-specific item through a structured co-creation
+form:
+
+- [Add a Trait-specific Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml)
+- [Add a Trait-specific Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml)
+- [Add a Trait-specific Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
+
+Every Add submission must identify its Trait scope and either target an
+existing Trait-specific Skill or name a new one. An Add submission is a public,
+traceable proposal; it becomes available to CAUSE only after scientific review,
+validation, and publication.
+
+CAUSE can open a fully prefilled issue from its Add or Comment action. The user
+reviews that issue and submits it with their own GitHub identity. Blank issues
+remain enabled for this application route; maintainers reject incomplete
+free-form submissions that do not contain the same required fields as the
+structured forms.
+
+## Trait class and Trait scope
+
+These terms have different purposes and must not be used interchangeably:
+
+- **Trait class** is the broad Task-page prefilter used to make relevant Skills
+  easier to find. It is not the scientific boundary of a Skill.
+- **Trait scope** is the precise scientific applicability of a Trait-specific
+  Skill. It is recorded with an EFO preferred label, accession, canonical term
+  URL, ontology version, and one applicability mode: `exact` or
+  `include-descendants`.
+
+Choose the most specific reusable EFO concept for which every Rule, Example,
+and Pitfall in the Skill remains valid. Do not choose an EFO term merely because
+it belongs to the Trait class shown on the Task page.
+
+## Publication and synchronization
+
+```text
+Structured GitHub Comment or Add submission
+    ↓ public discussion and scientific review
+Reviewed pull request
+    ↓ deterministic validation and integrity checks
+Published General Skills release or Trait-specific Skill version
+    ↓ Sync Community
+Verified local Skills catalog
+    ↓ explicit Task selection
+Task snapshot with exact Skill versions
+```
+
+`releases.json` continues to expose the reviewed General Skills stable channel.
+Its current `bundle/` contract is the official General Skills v0.1.0 release and
+remains backward compatible.
+
+`trait-specific-skills/catalog.json` is the separate catalog of published
+Trait-specific Skills. **Sync Community** updates the General Skills and the
+available Trait-specific Skills catalog; it does not load every Trait-specific
+Skill into a Task. A user selects the needed Skills, and the new Task records
+their exact versions. Running and resumed Tasks never change after a sync.
+
+Raw issues, pull-request branches, and unreviewed content are never loaded by
+CAUSE. Failed or offline synchronization leaves the last verified local Skills
+intact.
 
 ## Repository layout
 
-- `releases.json` — stable-channel index consumed by CAUSE.
+- `releases.json` — stable General Skills release index consumed by CAUSE.
 - `bundle/knowledge.json` — structured General Rules, Pitfalls, and Examples.
-- `bundle/provenance.json` — per-item origin and accepted-contribution links.
-- `bundle/v2g_inference_rules.md` — compiled runtime Rules and Pitfalls.
-- `bundle/v2g_inference_examples.md` — compiled runtime Examples.
-- `bundle/manifest.json` — release metadata and raw file descriptors.
+- `bundle/provenance.json` — origin and accepted-contribution links for General
+  items.
+- `bundle/v2g_inference_rules.md` — compiled General Rules and Pitfalls.
+- `bundle/v2g_inference_examples.md` — compiled General Examples.
+- `bundle/manifest.json` — General Skills release metadata and file integrity.
+- `trait-specific-skills/catalog.json` — published Trait-specific Skills index.
+- `trait-specific-skills/README.md` — Trait-specific Skill package contract.
 - `schema/` — public JSON contracts.
-- `scripts/compiler.mjs` — deterministic compiler v1.
-- `scripts/validate.mjs` — dependency-free structural, compiler, and integrity validation.
+- `scripts/compiler.mjs` — deterministic General Skills compiler v1.
+- `scripts/validate.mjs` — dependency-free General Skills and release validation.
 
-The two Markdown filenames are a compatibility contract with the frozen PI
-`SKILL.md` and must not be renamed.
+The two General Markdown filenames are a compatibility contract with the
+frozen PI `SKILL.md` and must not be renamed.
 
 ## Validate locally
 
@@ -68,14 +122,9 @@ The two Markdown filenames are a compatibility contract with the frozen PI
 npm test
 ```
 
-Validation recompiles `knowledge.json` and byte-compares both Markdown files;
-checks item IDs and cross-references; verifies provenance coverage, sizes, and
-SHA-256 hashes; and confirms that the stable index exactly matches the
-manifest. Editing only a compiled Markdown file cannot pass CI.
-
 Read [CONTRIBUTING.md](CONTRIBUTING.md),
 [SUBMISSION_FLOW.md](SUBMISSION_FLOW.md), and [VERSIONING.md](VERSIONING.md)
-before proposing or publishing a change.
+before contributing or publishing a change.
 
 Never add secrets, API keys, local paths, MCP configuration, patient data,
 private datasets, or generated research artifacts.

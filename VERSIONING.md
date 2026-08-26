@@ -1,17 +1,30 @@
-# Versioning, synchronization, and immutability
+# V2G Inference Skills versioning and synchronization
 
-CAUSE Community exposes three compatible contracts:
+CAUSE Community versions General Skills and Trait-specific Skills separately.
+A Task records the exact versions of all V2G Inference Skills used.
 
-- stable-channel API: `cause-community-releases/v1`;
-- runtime pair API: `cause-inference/v1`;
-- structured knowledge API: `cause-inference-items/v1`, compiler version `1`;
-- item provenance API: `cause-inference-provenance/v1`.
+## Published contracts
 
-## Two version numbers serve different purposes
+The General Skills v0.1.0 compatibility contracts remain unchanged:
+
+- stable General Skills index: `cause-community-releases/v1`;
+- General runtime pair: `cause-inference/v1`;
+- General structured items: `cause-inference-items/v1`, compiler version `1`;
+- General item provenance: `cause-inference-provenance/v1`.
+
+The parallel Trait-specific Skills catalog begins with:
+
+- catalog: `cause-trait-specific-skills-catalog/v1`.
+
+The General Skills stable index and bundle remain authoritative.
+The Trait-specific catalog must not reinterpret or replace that v0.1.0
+contract.
+
+## General Skills versions
 
 `releaseSequence` is a positive, monotonically increasing integer. Clients use
-it only to decide whether a newer reviewed release exists. It must increase for
-every stable promotion, including rollback.
+it only to determine whether a newer reviewed General Skills release exists. It
+increases for every stable promotion, including rollback.
 
 `generalVersion` is semantic `MAJOR.MINOR.PATCH`:
 
@@ -22,13 +35,10 @@ every stable promotion, including rollback.
 - **PATCH** — citation, wording, metadata, or narrowly corrective changes that
   do not intentionally alter the inference contract.
 
-`minAppVersion` prevents an older CAUSE client from loading a release whose
-contract it cannot safely interpret. It is not a recommendation to auto-update
-the application.
+`minAppVersion` prevents an older CAUSE client from loading an unsupported
+contract.
 
-## Atomic published set
-
-One General release consists of:
+One General Skills release consists of:
 
 - `knowledge.json`;
 - `provenance.json`;
@@ -37,60 +47,67 @@ One General release consists of:
 - `manifest.json`;
 - its matching entry in `releases.json`.
 
-The two Markdown filenames are fixed because the frozen PI `SKILL.md` refers to
-them by relative path. Rules and Pitfalls compile into the rules file; Examples
-compile into the examples file.
+The two Markdown filenames remain fixed because the frozen PI `SKILL.md`
+references them by relative path. Rules and Pitfalls compile into the Rules
+file; Examples compile into the Examples file.
 
-The manifest contains raw byte counts and SHA-256 values for every file, plus:
+## Trait-specific Skill versions
 
-- `bundleSha256` over the runtime Markdown pair;
-- `releaseSha256` over the pair, structured knowledge, and provenance;
-- canonical structured `knowledgeSha256` for content identity.
+Each Trait-specific Skill has a repository-wide stable `skillId` and an
+independent semantic `skillVersion`. Its published catalog entry binds:
 
-The release index includes the raw manifest hash. This prevents a client from
-accepting a manifest other than the one independently reviewed for that stable
-channel entry.
+- Skill ID, name, version, status, and description;
+- EFO preferred label, accession, canonical term URL, and ontology version;
+- applicability mode: `exact` or `include-descendants`;
+- minimum and maximum compatible General Skills versions;
+- repository-relative manifest path and immutable manifest SHA-256;
+- contributor and independent-review provenance.
 
-## Deterministic compiler
+A published Trait scope is immutable within that Skill version. Changing the
+EFO concept or applicability mode requires a new Skill version. A change that
+widens scope must never be presented as a metadata-only correction.
 
-Compiler v1 owns the document skeleton and numbering. It filters retired items,
-sorts by stable number, and emits exact UTF-8/LF Markdown. The frozen template
-fragments are protected by known hashes. CI recompiles from `knowledge.json`
-and performs byte-for-byte comparison.
+## Deterministic General Skills compiler
 
-Changing compiler behavior or a frozen document fragment requires a new
-compiler contract and an appropriate `minAppVersion`; it must not be smuggled
-into a content-only release.
+Compiler v1 owns the General Skills document skeleton and numbering. It filters
+retired items, sorts by stable number, and emits exact UTF-8/LF Markdown. CI
+recompiles from `bundle/knowledge.json` and performs byte-for-byte comparison.
+
+Changing compiler behavior or a frozen fragment requires a new compiler
+contract and an appropriate `minAppVersion`; it must not be hidden inside a
+content-only release.
 
 ## Stable identities and provenance
 
-- Item IDs are permanent and never reused.
-- Retirement retains the item and adds a tombstone.
-- Every retained item has exactly one `provenance.json` entry.
-- Built-in material is marked `official-general`.
-- Accepted community material is marked `community-accepted` and links its
-  proposal issue, reviewed pull request, contributor GitHub profile, and first
-  General version.
-- Release-level provenance in `releases.json` records the contributor,
-  independent reviewer, reviewed pull request, and merge commit.
+- General Skills item IDs are permanent and never reused.
+- Trait-specific Skill IDs are permanent and never reused.
+- Retirement retains identities and a tombstone or retired catalog entry.
+- Every published item records public origin and first published version.
+- Community-accepted content links its issue, reviewed pull request,
+  contributor GitHub profile, reviewer GitHub profile, and merge commit.
 
 GitHub approvals and merge history are authoritative for process. File metadata
 makes that history discoverable but cannot replace an actual approval.
 
-## Client activation and rollback
+## Sync Community and activation
 
 Clients treat synchronization as a transaction:
 
-1. fetch and validate `releases.json`;
-2. reject unsupported `minAppVersion`;
-3. stage the manifest and verify its raw hash;
-4. stage every file and verify exact path, size, and SHA-256;
-5. validate structured content and deterministic compilation;
-6. atomically switch the local verified pointer.
+1. fetch the General Skills stable index and Trait-specific Skills catalog;
+2. reject unsupported app or schema versions;
+3. stage manifests and verify their raw hashes;
+4. stage every selected file and verify exact path, size, and SHA-256;
+5. validate structured content and deterministic compilation where required;
+6. atomically update the local verified Skills catalog.
 
-No file becomes active early. Network failure, mismatch, unsupported schema, or
-invalid content leaves the old release untouched.
+Sync Community updates availability; it does not silently select
+Trait-specific Skills. Network failure, mismatch, unsupported schema, or invalid
+content leaves the prior verified state intact.
 
-Rollback promotes a previously verified scientific state with a new, higher
-`releaseSequence`; it never lowers the sequence, rewrites history, or silently
-changes an existing Task snapshot.
+At Task launch, CAUSE records the General Skills version and every selected
+Trait-specific Skill ID, version, and integrity hash. Running and resumed Tasks
+remain pinned to that snapshot.
+
+Rollback publishes a prior verified scientific state under a new, later
+version or release sequence. It never rewrites history or silently changes an
+existing Task.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/yxlong-science/CAUSE-Community/blob/main/schema/cause-inference-manifest-v2.schema.json",
-  "title": "CAUSE General release manifest v2",
+  "title": "CAUSE General Skills release manifest v2",
   "type": "object",
   "additionalProperties": false,
   "required": [
