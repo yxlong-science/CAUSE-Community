@@ -27,8 +27,9 @@ versioned V2G Inference Skills and their review records.
 
 ### General Skills
 
-The official General Skills are published as reviewed releases. They are not
-edited directly through the CAUSE application. Anyone can
+The official General Skills are published as reviewed
+[GitHub Releases](https://github.com/yxlong-science/CAUSE-Community/releases).
+They are not edited directly through the CAUSE application. Anyone can
 [Comment on General Skills](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=comment-correction.yml)
 to question, correct, narrow, or suggest retirement of a published General
 Skills Rule,
