@@ -1,4 +1,4 @@
-# <img src="./assets/cause-icon.svg" alt="" width="36" height="36"> CAUSE Community
+# <img src="./assets/cause-community-lockup.svg" alt="CAUSE Community — Community-driven AI-co-scientist Unified Selection of Effectors" width="560">
 
 CAUSE Community is the public, independently versioned home for the reviewed
 scientific knowledge that guides CAUSE variant-to-gene (V2G) reasoning.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 64" role="img" aria-labelledby="title description">
+  <title id="title">CAUSE Community</title>
+  <desc id="description">Community-driven AI-co-scientist Unified Selection of Effectors</desc>
+  <g transform="translate(1 4) scale(1.7)">
+    <path d="M20.99 4.22A13 13 0 1 0 27.28 21.49L23.2 19.59A8.5 8.5 0 1 1 19.09 8.3Z" fill="#D97757"/>
+    <path d="M25.8 7.5C26.55 9.8 28 11.25 30.25 12.1C28 12.95 26.55 14.4 25.8 16.7C25.05 14.4 23.6 12.95 21.35 12.1C23.6 11.25 25.05 9.8 25.8 7.5Z" fill="#D97757"/>
+  </g>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="68" y="27" fill="#D97757" font-size="23" font-weight="600" letter-spacing="-0.35">CAUSE</text>
+    <text x="151" y="27" fill="#2F2B28" font-size="23" font-weight="500" letter-spacing="-0.25">Community</text>
+    <text x="68" y="51" fill="#77716B" font-size="11.5" font-weight="400" letter-spacing="0.14">
+      <tspan fill="#D97757" font-weight="600">C</tspan><tspan>ommunity-driven</tspan>
+      <tspan dx="10" fill="#D97757" font-weight="600">A</tspan><tspan>I-co-scientist</tspan>
+      <tspan dx="10" fill="#D97757" font-weight="600">U</tspan><tspan>nified</tspan>
+      <tspan dx="10" fill="#D97757" font-weight="600">S</tspan><tspan>election of</tspan>
+      <tspan dx="10" fill="#D97757" font-weight="600">E</tspan><tspan>ffectors</tspan>
+    </text>
+  </g>
+</svg>
