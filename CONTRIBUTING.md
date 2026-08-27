@@ -22,9 +22,13 @@ form to co-create a candidate item:
 - [Add a Trait-specific Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml)
 - [Add a Trait-specific Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
 
-Each form requires a Trait scope and a target existing or new Trait-specific
-Skill. No fork, branch, JSON editing, or command line is required. GitHub records
-the public identity and discussion.
+Each form asks for a specific Trait name or search term and applicability:
+`Exact trait only` or `Trait and descendants`. Contributors submit a Rule,
+Example, or Pitfall—not a Skill package, Skill name, or publication metadata.
+Maintainers resolve the EFO term, organize accepted items into Trait-specific
+Skills, and assign published Skill IDs and versions. No fork, branch, JSON
+editing, or command line is required. GitHub records the public identity and
+discussion.
 
 CAUSE may open a prefilled standard issue containing the same required fields.
 The contributor must inspect and submit it using their own GitHub identity.
@@ -39,20 +43,21 @@ raw issues, pull-request branches, or unreviewed content.
 The broad **Trait class** on the Task page only prefilters relevant Skills. It
 does not define scientific applicability.
 
-A Trait-specific Add submission must provide:
+A Trait-specific Add submission must provide only:
 
-1. EFO preferred label;
-2. EFO accession;
-3. canonical EFO term URL;
-4. EFO ontology version or release date;
-5. applicability mode: `exact` or `include-descendants`;
-6. a rationale explaining why this is the smallest reusable Trait scope;
-7. an existing Trait-specific Skill ID or a proposed new Skill name.
+1. a specific Trait name or search term;
+2. applicability: `Exact trait only` or `Trait and descendants`;
+3. scientific scope and limitations within the Rule, Example, or Pitfall form.
 
-Use the most specific reusable EFO concept for which the submitted content is
-valid. Use `exact` when it applies only to that term. Use
-`include-descendants` only when it remains valid for the term and all of its EFO
-descendants.
+Use the most specific reusable Trait name for which the submitted content is
+valid. `Exact trait only` is the default meaning. Choose
+`Trait and descendants` only when the content remains valid for the named Trait
+and all narrower Traits beneath it.
+
+Maintainers resolve the submitted search term against EFO during review. Before
+publication they record the preferred label, accession, canonical term URL,
+ontology version, normalized applicability, and scope rationale in the catalog.
+Contributors are not expected to supply or validate these release fields.
 
 ## Scientific requirements
 
@@ -69,14 +74,18 @@ private data, patient-level data, local paths, or MCP configuration.
 
 ## Maintainer publication work
 
-Maintainers translate accepted submissions into versioned Skills. They must:
+Maintainers translate accepted Rule, Example, and Pitfall submissions into
+versioned Skills. They must:
 
-1. preserve all published General Skills item IDs and Trait-specific Skill IDs;
-2. keep every published Trait scope immutable within a Skill version;
-3. record the issue, pull request, contributor profile, reviewer profile, and
+1. group accepted Trait-specific items by compatible Trait scope and scientific
+   purpose, assigning a stable `skillId` and initial version when publishing a
+   new Skill;
+2. preserve all published General Skills item IDs and Trait-specific Skill IDs;
+3. keep every published Trait scope immutable within a Skill version;
+4. record the issue, pull request, contributor profile, reviewer profile, and
    publication version;
-4. keep structured content, compiled files, manifests, and indexes atomic;
-5. run `npm test` and request review from a different GitHub user.
+5. keep structured content, compiled files, manifests, and indexes atomic;
+6. run `npm test` and request review from a different GitHub user.
 
 For the General Skills v0.1.0 compatibility contract, maintainers must also:
 

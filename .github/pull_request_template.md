@@ -8,13 +8,13 @@
 
 ## Scope and uncertainty
 
-<!-- For Trait-specific Skills, record the reviewed EFO Trait scope and applicability. State where the content does not apply and important uncertainty. -->
+<!-- Contributors provide a Trait name, applicability, and scientific boundaries. Maintainers record the resolved EFO preferred label, accession, canonical URL, ontology version, normalized applicability, and scope rationale before publication. -->
 
 ## Traceability
 
 - Linked proposal: <!-- Closes #123, or N/A for maintenance-only changes -->
 - General Skills version: <!-- x.y.z, or unchanged -->
-- Trait-specific Skill ID and version: <!-- skillId x.y.z, or N/A -->
+- Maintainer-assigned Trait-specific Skill ID and version: <!-- skillId x.y.z, or N/A -->
 - Release sequence: <!-- positive integer; must increase -->
 
 <!-- GitHub records the author, commits, requested reviewers, approvals, and timestamps. CI derives IDs and hashes. -->
@@ -26,6 +26,7 @@
 - [ ] Existing IDs are preserved; retired content keeps its identity and tombstone.
 - [ ] Every new or changed community item links its submission issue, this pull request, merge commit, and contributor GitHub profile before publication.
 - [ ] A Trait-specific change includes the reviewed EFO Trait scope and updates its package and catalog entry atomically.
+- [ ] Contributor-supplied Trait text has been resolved by a maintainer; no contributor-supplied accession, URL, or ontology version is trusted as publication metadata.
 - [ ] `npm test` deterministically recompiles `knowledge.json` and byte-compares both fixed runtime Markdown files.
 - [ ] This contains no credentials, private data, patient data, local paths, runtime configuration, or generated research output.
 - [ ] I have the right to share all submitted text and evidence publicly.

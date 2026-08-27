@@ -8,6 +8,11 @@ It is parallel to, and does not replace, the General Skills `bundle/` and
 catalog means that CAUSE uses General Skills unless a later sync discovers a
 reviewed Trait-specific Skill.
 
+Community contributors add only a Rule, Example, or Pitfall with a specific
+Trait name and applicability. Maintainers resolve the official EFO metadata,
+group compatible accepted items, assign the stable `skillId` and version, and
+build the published Skill package represented here.
+
 ## Planned package layout
 
 ```text

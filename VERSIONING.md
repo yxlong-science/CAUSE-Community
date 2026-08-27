@@ -53,8 +53,11 @@ file; Examples compile into the Examples file.
 
 ## Trait-specific Skill versions
 
-Each Trait-specific Skill has a repository-wide stable `skillId` and an
-independent semantic `skillVersion`. Its published catalog entry binds:
+Maintainers organize reviewed Trait-specific Rules, Examples, and Pitfalls into
+published Skill packages. Contributors do not choose a Skill package, `skillId`,
+or version. Each published Trait-specific Skill receives a repository-wide
+stable `skillId` and an independent semantic `skillVersion`. Its catalog entry
+binds:
 
 - Skill ID, name, version, status, and description;
 - EFO preferred label, accession, canonical term URL, and ontology version;

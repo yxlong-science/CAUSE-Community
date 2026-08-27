@@ -1,55 +1,27 @@
 name: Add a Trait-specific Example
-description: Co-create an Example for an existing or new Trait-specific Skill.
+description: Co-create a Trait-scoped Example for maintainer review and publication.
 title: "[Trait-specific Example]: "
 body:
   - type: markdown
     attributes:
       value: |
-        This Add submission can create or extend a Trait-specific Skill. It cannot change General Skills. An Example must teach a reusable V2G inference pattern, not merely nominate a gene. It remains a public proposal until independently reviewed, validated, and published.
-  - type: textarea
-    id: efo_term
+        Add a Trait-scoped Example, not a Skill package. Maintainers organize accepted items into Trait-specific Skills and assign Skill IDs and versions during publication. This submission cannot change General Skills. An Example must teach a reusable V2G inference pattern, not merely nominate a gene, and remains a public proposal until independently reviewed, validated, and published.
+  - type: input
+    id: trait
     attributes:
-      label: EFO Trait term
-      description: Provide all four values exactly as shown by EFO/OLS. This is the Trait scope, not the broad Trait class selected on the Task page.
-      placeholder: |
-        Preferred label:
-        Accession: EFO:0000000
-        Canonical term URL: http://www.ebi.ac.uk/efo/EFO_0000000
-        EFO ontology version or release date:
+      label: Trait
+      description: Enter the specific Trait name or search term. Maintainers resolve and record the official EFO term metadata during review and publication.
+      placeholder: Crohn's disease
     validations:
       required: true
   - type: dropdown
     id: applicability
     attributes:
       label: Trait scope applicability
-      description: Choose include-descendants only if the Example remains valid for the selected EFO term and all of its descendants.
+      description: Exact trait only is the default meaning. Choose Trait and descendants only if the Example remains valid for the named Trait and all narrower Traits beneath it.
       options:
         - Exact trait only
         - Trait and descendants
-    validations:
-      required: true
-  - type: textarea
-    id: scope_rationale
-    attributes:
-      label: Trait scope rationale
-      description: Explain why this is the most specific reusable EFO concept and where the Example does not apply.
-    validations:
-      required: true
-  - type: dropdown
-    id: target_skill_type
-    attributes:
-      label: Target Trait-specific Skill
-      options:
-        - Add to an existing Trait-specific Skill
-        - Create a new Trait-specific Skill
-    validations:
-      required: true
-  - type: input
-    id: target_skill
-    attributes:
-      label: Existing Skill ID or proposed new Skill name
-      description: Enter the published skillId for an existing Skill, or a concise proposed name for a new Skill.
-      placeholder: crohns-disease-v2g or Crohn's disease V2G
     validations:
       required: true
   - type: input
@@ -70,7 +42,7 @@ body:
     id: evidence_and_related
     attributes:
       label: Public references, limitations, and related items
-      description: Cite a stable public source for each material claim, state uncertainty, and list related Rule or Pitfall IDs, or "none known".
+      description: Cite a stable public source for each material claim, explain why the Example applies to the named Trait, state limitations and uncertainty, and list related Rule or Pitfall IDs, or "none known".
     validations:
       required: true
   - type: checkboxes

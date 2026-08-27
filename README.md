@@ -45,10 +45,14 @@ form:
 - [Add a Trait-specific Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml)
 - [Add a Trait-specific Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
 
-Every Add submission must identify its Trait scope and either target an
-existing Trait-specific Skill or name a new one. An Add submission is a public,
-traceable proposal; it becomes available to CAUSE only after scientific review,
-validation, and publication.
+Every Add submission provides a specific Trait name or search term and chooses
+whether the content applies to that exact Trait only or also to its descendants.
+Contributors co-create only the Rule, Example, or Pitfall; they do not supply
+release metadata. Maintainers resolve the official EFO term, organize accepted
+items into Trait-specific Skills, and assign each published Skill its stable
+`skillId` and version. An Add submission is a public, traceable proposal; it
+becomes available to CAUSE only after scientific review, validation, and
+publication.
 
 CAUSE can open a fully prefilled issue from its Add or Comment action. The user
 reviews that issue and submits it with their own GitHub identity. Blank issues
@@ -63,13 +67,15 @@ These terms have different purposes and must not be used interchangeably:
 - **Trait class** is the broad Task-page prefilter used to make relevant Skills
   easier to find. It is not the scientific boundary of a Skill.
 - **Trait scope** is the precise scientific applicability of a Trait-specific
-  Skill. It is recorded with an EFO preferred label, accession, canonical term
-  URL, ontology version, and one applicability mode: `exact` or
-  `include-descendants`.
+  Skill. A contributor supplies the Trait name and applicability. During review
+  and publication, maintainers resolve and record the EFO preferred label,
+  accession, canonical term URL, ontology version, and normalized applicability:
+  `exact` or `include-descendants`.
 
-Choose the most specific reusable EFO concept for which every Rule, Example,
-and Pitfall in the Skill remains valid. Do not choose an EFO term merely because
-it belongs to the Trait class shown on the Task page.
+During publication, maintainers choose the most specific reusable EFO concept
+for which every Rule, Example, and Pitfall in the Skill remains valid. They do
+not widen the Trait scope merely because it belongs to the Trait class shown on
+the Task page.
 
 ## Publication and synchronization
 

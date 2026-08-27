@@ -26,29 +26,35 @@ Trait-specific Skills are selected as needed. Use a structured form to
 [Add a Rule](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-rule.yml),
 [Example](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-example.yml),
 or [Pitfall](https://github.com/yxlong-science/CAUSE-Community/issues/new?template=propose-pitfall.yml)
-to an existing or proposed new Trait-specific Skill.
+with a precise Trait scope. Contributors do not create or name Skill packages.
 
-Every Trait-specific Add submission records its EFO Trait scope. The user sees
-and confirms the final GitHub issue under their own GitHub identity. CAUSE does
-not store a GitHub token merely to create an issue.
+Every Trait-specific Add submission records a specific Trait name or search
+term and applicability. The user sees and confirms the final GitHub issue under
+their own GitHub identity. CAUSE does not store a GitHub token merely to create
+an issue.
 
 ## 2. Trait scope is reviewed before content
 
-Maintainers first verify that the submission contains:
+Contributors provide:
 
-- EFO preferred label, accession, canonical term URL, and ontology version;
-- `exact` or `include-descendants` applicability;
-- a scope rationale using the smallest reusable EFO concept;
-- an existing Trait-specific Skill ID or proposed new Skill name.
+- a specific Trait name or search term;
+- `Exact trait only` or `Trait and descendants` applicability;
+- scientific scope and limitations in the submitted Rule, Example, or Pitfall.
 
-The Task-page Trait class is not accepted as a substitute for Trait scope. A
-submission with an ambiguous or over-broad Trait scope is returned for
-clarification before scientific review.
+Maintainers then resolve the search term against EFO. Before publication they
+record the EFO preferred label, accession, canonical term URL, ontology version,
+normalized applicability, and scope rationale in the catalog.
+
+The Task-page Trait class is not accepted as a substitute for a specific Trait
+name. An ambiguous or over-broad Trait is returned for clarification before
+scientific review.
 
 ## 3. Maintainers prepare accepted Skills
 
 An issue is never downloaded by CAUSE. A maintainer translates an accepted
-submission into structured content and records its public origin.
+submission into structured content, groups it with scientifically compatible
+items by Trait scope, assigns the `skillId` and version at publication, and
+records its public origin.
 
 For a General Skills release, the pull request keeps this set atomic:
 
