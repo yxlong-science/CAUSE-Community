@@ -24,24 +24,6 @@ body:
         - Trait and descendants
     validations:
       required: true
-  - type: dropdown
-    id: causal_link_or_stage
-    attributes:
-      label: V2G causal link or decision stage
-      description: Choose the part of the inference that this Rule governs.
-      options:
-        - End-to-end causal chain
-        - Tissue and cell context
-        - Regulatory architecture
-        - Gene-to-phenotype evidence
-        - Candidate screening and distance
-        - Evidence calibration and missingness
-        - Multi-signal locus analysis
-        - Evidence-link matching and confidence
-        - Literature and familiarity bias
-        - Other
-    validations:
-      required: true
   - type: input
     id: title
     attributes:
@@ -50,27 +32,25 @@ body:
     validations:
       required: true
   - type: textarea
-    id: rule
+    id: rule_content
     attributes:
-      label: Rule
-      description: State the smallest reusable scientific decision or behavior in imperative form.
-      placeholder: When [condition], CAUSE should [action] because [scientific basis].
+      label: Rule content
+      description: Write the Rule in your own structure. Explain the scientific judgment clearly; fixed sections are not required.
+      placeholder: Describe when this Rule applies, how CAUSE should reason, and how it affects evidence interpretation or conclusions.
     validations:
       required: true
   - type: textarea
-    id: application_and_rationale
+    id: scope_limitations_uncertainty
     attributes:
-      label: How to apply it and why
-      description: Define the evidence or conditions that trigger the Rule, the V2G causal link it protects, and the expected change to screening, deep dive, ranking, or reporting.
+      label: Scope, limitations, and uncertainty
+      description: State where the Rule applies, where it should not be used, and what remains uncertain.
     validations:
       required: true
   - type: textarea
-    id: boundaries_evidence_and_related
+    id: public_references
     attributes:
-      label: Boundaries, uncertainty, public evidence, and related items
-      description: State when the Rule must not be used, relevant counterevidence or uncertainty, link stable public sources, and list related or conflicting Rule, Example, or Pitfall IDs, or "none known".
-    validations:
-      required: true
+      label: Public references (optional)
+      description: Optionally add publications, DOIs, public data, or stable links.
   - type: checkboxes
     id: confirmations
     attributes:

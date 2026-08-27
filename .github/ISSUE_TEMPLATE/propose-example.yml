@@ -24,20 +24,6 @@ body:
         - Trait and descendants
     validations:
       required: true
-  - type: dropdown
-    id: reasoning_pattern
-    attributes:
-      label: Reasoning pattern
-      description: Choose the reusable reasoning pattern demonstrated by the Example.
-      options:
-        - Distal regulatory target
-        - Tissue-relevant molecular QTL
-        - Multi-evidence convergence
-        - Ambiguous or competing mechanisms
-        - Literature and familiarity trap
-        - Other
-    validations:
-      required: true
   - type: input
     id: title
     attributes:
@@ -46,33 +32,25 @@ body:
     validations:
       required: true
   - type: textarea
-    id: scenario_and_screening
+    id: example_content
     attributes:
-      label: Scenario and screening
-      description: Identify the public locus or signal, Trait, candidate genes, starting evidence, and how the unbiased candidate set should be formed.
+      label: Example content
+      description: Describe the Example in the structure that feels natural. Fixed sections are not required.
+      placeholder: You may include the locus and candidates, key evidence, inference and confidence, and the reusable lesson.
     validations:
       required: true
   - type: textarea
-    id: deep_dive_and_alternatives
+    id: scope_limitations_uncertainty
     attributes:
-      label: Deep dive and alternatives
-      description: Compare the evidence for the leading candidates across the relevant Variant → Gene → Trait links. Include conflicting, missing, or correlated evidence.
+      label: Scope, limitations, and uncertainty
+      description: State where the Example is reusable, where it is not, and what the evidence does not establish.
     validations:
       required: true
   - type: textarea
-    id: narrative_and_inference
+    id: public_references
     attributes:
-      label: Mechanistic narrative and bounded inference
-      description: Write the coherent causal chain, the supported gene-level conclusion, confidence, and the limits of what the evidence establishes.
-    validations:
-      required: true
-  - type: textarea
-    id: takeaway_references_and_related
-    attributes:
-      label: Reusable takeaway, public references, and related items
-      description: State the transferable reasoning lesson, cite a stable public source for every material claim, and list related Rule or Pitfall IDs, or "none known".
-    validations:
-      required: true
+      label: Public references (optional)
+      description: Optionally add publications, DOIs, public data, or stable links.
   - type: checkboxes
     id: confirmations
     attributes:
