@@ -49,8 +49,10 @@ body:
   - type: textarea
     id: public_references
     attributes:
-      label: Public references (optional)
-      description: Optionally add publications, DOIs, public data, or stable links.
+      label: Public references
+      description: Add publications, DOIs, public data, or stable links that support this Example.
+    validations:
+      required: true
   - type: checkboxes
     id: confirmations
     attributes:
