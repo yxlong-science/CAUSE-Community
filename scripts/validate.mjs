@@ -554,6 +554,7 @@ function validateReleaseIndex(repoReal, baseline) {
     'bundleSha256',
     'releaseSha256',
     'manifestSha256',
+    'traitSpecificSkills',
     'provenance',
   ], `${RELEASES_FILENAME}.channels.stable`);
   invariant(stable.releaseSequence === baseline.manifest.releaseSequence, 'stable releaseSequence does not match the manifest');
@@ -564,6 +565,34 @@ function validateReleaseIndex(repoReal, baseline) {
   invariant(stable.bundleSha256 === baseline.bundleSha256, 'stable bundleSha256 does not match the manifest');
   invariant(stable.releaseSha256 === baseline.releaseSha256, 'stable releaseSha256 does not match the manifest');
   invariant(stable.manifestSha256 === baseline.manifestSha256, 'stable manifestSha256 does not match the raw manifest bytes');
+  const traitSpecificSkills = asRecord(stable.traitSpecificSkills);
+  assertExactKeys(
+    traitSpecificSkills,
+    ['catalogVersion', 'catalogPath', 'catalogSha256'],
+    `${RELEASES_FILENAME}.channels.stable.traitSpecificSkills`,
+  );
+  invariant(SEMVER.test(traitSpecificSkills.catalogVersion), 'Trait-specific Skills catalogVersion must be semantic x.y.z');
+  invariant(
+    traitSpecificSkills.catalogPath === 'trait-specific-skills/catalog.json',
+    'Trait-specific Skills catalogPath must be the canonical repository-relative path',
+  );
+  invariant(SHA256.test(traitSpecificSkills.catalogSha256), 'Trait-specific Skills catalogSha256 is invalid');
+  const traitSkillsRoot = path.join(repoRoot, 'trait-specific-skills');
+  const traitSkillsReal = realDirectory(traitSkillsRoot, repoReal, 'trait-specific-skills');
+  const traitCatalogBytes = realFile(
+    path.join(traitSkillsRoot, 'catalog.json'),
+    traitSkillsReal,
+    'trait-specific-skills/catalog.json',
+  );
+  const traitCatalog = asRecord(parseJson(traitCatalogBytes, 'trait-specific-skills/catalog.json'));
+  invariant(
+    traitCatalog?.catalogVersion === traitSpecificSkills.catalogVersion,
+    'Trait-specific Skills catalogVersion does not match the catalog',
+  );
+  invariant(
+    sha256(traitCatalogBytes) === traitSpecificSkills.catalogSha256,
+    'Trait-specific Skills catalogSha256 does not match the raw catalog bytes',
+  );
 
   const provenance = asRecord(stable.provenance);
   assertExactKeys(provenance, [

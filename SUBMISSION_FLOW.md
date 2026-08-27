@@ -65,8 +65,9 @@ For a General Skills release, the pull request keeps this set atomic:
 - `releases.json` when the candidate is promoted to stable.
 
 For a Trait-specific Skill version, the pull request keeps the Skill manifest,
-content, provenance, Trait scope, and `trait-specific-skills/catalog.json`
-entry atomic.
+both fixed runtime Markdown files, `SKILL.md`, structured knowledge, item-level
+provenance, Trait scope, and `trait-specific-skills/catalog.json` entry atomic.
+It also updates the catalog version and SHA-256 anchor in `releases.json`.
 
 General Skills cannot be directly edited or activated from the CAUSE Community
 page.
@@ -100,16 +101,18 @@ For General Skills, `releases.json` is the client-facing stable pointer. Its
 `releaseSequence` always increases, while `generalVersion` communicates the
 scientific compatibility level.
 
-For Trait-specific Skills, `trait-specific-skills/catalog.json` lists only
-reviewed, published Skill versions and their immutable Trait scope. Raw issues,
-branches, and unmerged pull requests are never eligible.
+For Trait-specific Skills, `releases.json` first binds the reviewed catalog by
+version, canonical path, and raw SHA-256. `trait-specific-skills/catalog.json`
+then lists only reviewed, published Skill versions and their immutable Trait
+scope. Raw issues, branches, and unmerged pull requests are never eligible.
 
 ## Sync Community
 
 Sync Community checks and updates two sources:
 
 1. the latest reviewed General Skills release;
-2. the published Trait-specific Skills catalog.
+2. the anchored published Trait-specific Skills catalog and every published
+   package needed to make the local catalog complete.
 
 It does not automatically load every Trait-specific Skill. A user explicitly
 selects the needed Skills before starting a Task. The client stages downloads,

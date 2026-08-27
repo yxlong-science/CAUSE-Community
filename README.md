@@ -91,9 +91,10 @@ Verified local Skills catalog
 Task snapshot with exact Skill versions
 ```
 
-`releases.json` continues to expose the reviewed General Skills stable channel.
-Its current `bundle/` contract is the official General Skills v0.1.0 release and
-remains backward compatible.
+`releases.json` exposes the reviewed General Skills stable channel and the
+version, path, and SHA-256 of the published Trait-specific Skills catalog. Its
+current General `bundle/` contract remains the official General Skills v0.1.0
+release and remains backward compatible.
 
 `trait-specific-skills/catalog.json` is the separate catalog of published
 Trait-specific Skills. **Sync Community** updates the General Skills and the
@@ -107,7 +108,8 @@ intact.
 
 ## Repository layout
 
-- `releases.json` — stable General Skills release index consumed by CAUSE.
+- `releases.json` — stable General Skills pointer plus the integrity anchor for
+  the published Trait-specific Skills catalog.
 - `bundle/knowledge.json` — structured General Rules, Pitfalls, and Examples.
 - `bundle/provenance.json` — origin and accepted-contribution links for General
   items.
@@ -116,6 +118,10 @@ intact.
 - `bundle/manifest.json` — General Skills release metadata and file integrity.
 - `trait-specific-skills/catalog.json` — published Trait-specific Skills index.
 - `trait-specific-skills/README.md` — Trait-specific Skill package contract.
+- `schema/cause-trait-specific-skill-manifest-v1.schema.json` — immutable
+  package manifest contract.
+- `schema/cause-trait-specific-skill-provenance-v1.schema.json` — item-level
+  Trait-specific provenance contract.
 - `schema/` — public JSON contracts.
 - `scripts/compiler.mjs` — deterministic General Skills compiler v1.
 - `scripts/validate.mjs` — dependency-free General Skills and release validation.

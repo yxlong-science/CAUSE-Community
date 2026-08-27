@@ -24,6 +24,25 @@ body:
         - Trait and descendants
     validations:
       required: true
+  - type: dropdown
+    id: failure_mode
+    attributes:
+      label: Failure mode
+      description: Choose the recurring inference error that best describes this Pitfall.
+      options:
+        - Proximity or nearest-gene anchoring
+        - Tissue or context mismatch
+        - Regulatory target misattribution
+        - Circular or double-counted evidence
+        - Publication or familiarity bias
+        - Missing evidence treated as negative
+        - Database annotation overreach
+        - Multi-signal mixing
+        - Query-phenotype anchoring
+        - Cross-signal evidence transfer
+        - Other
+    validations:
+      required: true
   - type: input
     id: title
     attributes:
@@ -32,17 +51,24 @@ body:
     validations:
       required: true
   - type: textarea
-    id: failure_and_safeguard
+    id: misleading_inference
     attributes:
-      label: Failure mode and bounded safeguard
-      description: Describe the misleading inference pattern, the conditions in which it occurs, and the concrete check that prevents it.
+      label: Misleading inference and why it fails
+      description: Describe the recurring mistake, the conditions in which it occurs, and which Variant → Gene → Trait link is being overstated, transferred, or omitted.
     validations:
       required: true
   - type: textarea
-    id: evidence_and_boundaries
+    id: detection_and_safeguard
     attributes:
-      label: Public evidence, limitations, uncertainty, and related items
-      description: Link publications, datasets, or public examples; explain why the Pitfall applies to the named Trait, state where the safeguard may be too strong, and list related IDs, or "none known".
+      label: Detection check and bounded safeguard
+      description: Give the observable warning signs and the concrete check, comparison, or evidence requirement that prevents the error without becoming an absolute rule.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries_evidence_and_related
+    attributes:
+      label: Boundaries, uncertainty, public evidence, and related items
+      description: State when the safeguard may be too strong, link publications, datasets, or public examples, and list related Rule, Example, or Pitfall IDs, or "none known".
     validations:
       required: true
   - type: checkboxes

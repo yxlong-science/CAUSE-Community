@@ -14,11 +14,18 @@ The General Skills v0.1.0 compatibility contracts remain unchanged:
 
 The parallel Trait-specific Skills catalog begins with:
 
-- catalog: `cause-trait-specific-skills-catalog/v1`.
+- catalog: `cause-trait-specific-skills-catalog/v1`;
+- published Skill manifest: `cause-trait-specific-skill/v1`;
+- published item provenance: `cause-trait-specific-skill-provenance/v1`.
 
 The General Skills stable index and bundle remain authoritative.
 The Trait-specific catalog must not reinterpret or replace that v0.1.0
 contract.
+
+The General `releaseSequence` remains tied to the General manifest. The
+Trait-specific catalog advances independently through `catalogVersion`; the
+stable release entry binds that catalog version to its canonical path and raw
+SHA-256 without changing the General release sequence.
 
 ## General Skills versions
 
@@ -66,6 +73,12 @@ binds:
 - repository-relative manifest path and immutable manifest SHA-256;
 - contributor and independent-review provenance.
 
+Each manifest repeats the Skill identity, version, Trait class hints, immutable
+Trait scope, and General Skills compatibility range from the catalog. It then
+binds exactly five files by canonical filename, byte count, and SHA-256:
+`v2g_inference_rules.md`, `v2g_inference_examples.md`, `SKILL.md`,
+`knowledge.json`, and `provenance.json`.
+
 A published Trait scope is immutable within that Skill version. Changing the
 EFO concept or applicability mode requires a new Skill version. A change that
 widens scope must never be presented as a metadata-only correction.
@@ -96,12 +109,17 @@ makes that history discoverable but cannot replace an actual approval.
 
 Clients treat synchronization as a transaction:
 
-1. fetch the General Skills stable index and Trait-specific Skills catalog;
-2. reject unsupported app or schema versions;
-3. stage manifests and verify their raw hashes;
-4. stage every selected file and verify exact path, size, and SHA-256;
-5. validate structured content and deterministic compilation where required;
-6. atomically update the local verified Skills catalog.
+1. fetch `releases.json` and validate its General pointer and Trait-specific
+   catalog anchor;
+2. fetch the catalog from the anchored path and verify its version and raw
+   SHA-256;
+3. reject unsupported app or schema versions;
+4. stage published Skill manifests and verify their catalog hashes;
+5. stage every published package file and verify exact filename, size, and
+   SHA-256;
+6. validate structured content, provenance, and Skill metadata;
+7. atomically update the local verified General Skills and Trait-specific
+   Skills catalog.
 
 Sync Community updates availability; it does not silently select
 Trait-specific Skills. Network failure, mismatch, unsupported schema, or invalid

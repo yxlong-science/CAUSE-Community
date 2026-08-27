@@ -24,6 +24,24 @@ body:
         - Trait and descendants
     validations:
       required: true
+  - type: dropdown
+    id: causal_link_or_stage
+    attributes:
+      label: V2G causal link or decision stage
+      description: Choose the part of the inference that this Rule governs.
+      options:
+        - End-to-end causal chain
+        - Tissue and cell context
+        - Regulatory architecture
+        - Gene-to-phenotype evidence
+        - Candidate screening and distance
+        - Evidence calibration and missingness
+        - Multi-signal locus analysis
+        - Evidence-link matching and confidence
+        - Literature and familiarity bias
+        - Other
+    validations:
+      required: true
   - type: input
     id: title
     attributes:
@@ -35,15 +53,22 @@ body:
     id: rule
     attributes:
       label: Rule
-      description: State the exact V2G inference behavior the Trait-specific Skill should apply.
-      placeholder: Write the smallest reusable scientific Rule.
+      description: State the smallest reusable scientific decision or behavior in imperative form.
+      placeholder: When [condition], CAUSE should [action] because [scientific basis].
     validations:
       required: true
   - type: textarea
-    id: evidence_and_boundaries
+    id: application_and_rationale
     attributes:
-      label: Public evidence, limitations, uncertainty, and related items
-      description: Link publications, DOIs, datasets, or stable public sources; explain why the Rule applies to the named Trait, state limitations and confidence boundaries, and list related or conflicting IDs, or "none known".
+      label: How to apply it and why
+      description: Define the evidence or conditions that trigger the Rule, the V2G causal link it protects, and the expected change to screening, deep dive, ranking, or reporting.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries_evidence_and_related
+    attributes:
+      label: Boundaries, uncertainty, public evidence, and related items
+      description: State when the Rule must not be used, relevant counterevidence or uncertainty, link stable public sources, and list related or conflicting Rule, Example, or Pitfall IDs, or "none known".
     validations:
       required: true
   - type: checkboxes

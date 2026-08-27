@@ -84,7 +84,8 @@ versioned Skills. They must:
 3. keep every published Trait scope immutable within a Skill version;
 4. record the issue, pull request, contributor profile, reviewer profile, and
    publication version;
-5. keep structured content, compiled files, manifests, and indexes atomic;
+5. keep structured content, compiled files, manifests, the Trait-specific
+   catalog, and its version/path/SHA-256 anchor in `releases.json` atomic;
 6. run `npm test` and request review from a different GitHub user.
 
 For the General Skills v0.1.0 compatibility contract, maintainers must also:

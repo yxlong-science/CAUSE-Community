@@ -24,6 +24,20 @@ body:
         - Trait and descendants
     validations:
       required: true
+  - type: dropdown
+    id: reasoning_pattern
+    attributes:
+      label: Reasoning pattern
+      description: Choose the reusable reasoning pattern demonstrated by the Example.
+      options:
+        - Distal regulatory target
+        - Tissue-relevant molecular QTL
+        - Multi-evidence convergence
+        - Ambiguous or competing mechanisms
+        - Literature and familiarity trap
+        - Other
+    validations:
+      required: true
   - type: input
     id: title
     attributes:
@@ -32,17 +46,31 @@ body:
     validations:
       required: true
   - type: textarea
-    id: example
+    id: scenario_and_screening
     attributes:
-      label: Example, inference, and reusable takeaway
-      description: Describe the locus and candidate set, the Variant → regulatory mechanism → Gene → biology → Trait evidence chain, the bounded inference, alternatives, and the reusable takeaway.
+      label: Scenario and screening
+      description: Identify the public locus or signal, Trait, candidate genes, starting evidence, and how the unbiased candidate set should be formed.
     validations:
       required: true
   - type: textarea
-    id: evidence_and_related
+    id: deep_dive_and_alternatives
     attributes:
-      label: Public references, limitations, and related items
-      description: Cite a stable public source for each material claim, explain why the Example applies to the named Trait, state limitations and uncertainty, and list related Rule or Pitfall IDs, or "none known".
+      label: Deep dive and alternatives
+      description: Compare the evidence for the leading candidates across the relevant Variant → Gene → Trait links. Include conflicting, missing, or correlated evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: narrative_and_inference
+    attributes:
+      label: Mechanistic narrative and bounded inference
+      description: Write the coherent causal chain, the supported gene-level conclusion, confidence, and the limits of what the evidence establishes.
+    validations:
+      required: true
+  - type: textarea
+    id: takeaway_references_and_related
+    attributes:
+      label: Reusable takeaway, public references, and related items
+      description: State the transferable reasoning lesson, cite a stable public source for every material claim, and list related Rule or Pitfall IDs, or "none known".
     validations:
       required: true
   - type: checkboxes

@@ -25,7 +25,7 @@
 - [ ] This change follows the correct path: Comment for General Skills, or Add for Trait-specific Skills.
 - [ ] Existing IDs are preserved; retired content keeps its identity and tombstone.
 - [ ] Every new or changed community item links its submission issue, this pull request, merge commit, and contributor GitHub profile before publication.
-- [ ] A Trait-specific change includes the reviewed EFO Trait scope and updates its package and catalog entry atomically.
+- [ ] A Trait-specific publication includes the reviewed EFO Trait scope, all five package files, its manifest and catalog entry, and the catalog anchor in `releases.json` atomically.
 - [ ] Contributor-supplied Trait text has been resolved by a maintainer; no contributor-supplied accession, URL, or ontology version is trusted as publication metadata.
 - [ ] `npm test` deterministically recompiles `knowledge.json` and byte-compares both fixed runtime Markdown files.
 - [ ] This contains no credentials, private data, patient data, local paths, runtime configuration, or generated research output.

@@ -12,6 +12,11 @@
       "bundleSha256": "e37c1893ded9dc8568fb9f7cc865ef30aa29a385f65fd18e213fbebc05783c72",
       "releaseSha256": "8a0bab421b548ac67e17a138daa6b122edd399b1dbfee00c0d3e3596540e4ad6",
       "manifestSha256": "84e04703466a8428276d73825674714500e38f197369212e31c1b3b1484a2ade",
+      "traitSpecificSkills": {
+        "catalogVersion": "0.1.0",
+        "catalogPath": "trait-specific-skills/catalog.json",
+        "catalogSha256": "a46b05d80cf7193f5a02fdf02cbccb0ee9d8aaab3a1ae325e108392095bc6810"
+      },
       "provenance": {
         "status": "official-baseline",
         "issueUrl": null,

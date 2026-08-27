@@ -36,6 +36,7 @@
         "bundleSha256",
         "releaseSha256",
         "manifestSha256",
+        "traitSpecificSkills",
         "provenance"
       ],
       "properties": {
@@ -48,6 +49,16 @@
         "bundleSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
         "releaseSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
         "manifestSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "traitSpecificSkills": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["catalogVersion", "catalogPath", "catalogSha256"],
+          "properties": {
+            "catalogVersion": { "$ref": "#/$defs/semver" },
+            "catalogPath": { "const": "trait-specific-skills/catalog.json" },
+            "catalogSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          }
+        },
         "provenance": {
           "type": "object",
           "additionalProperties": false,

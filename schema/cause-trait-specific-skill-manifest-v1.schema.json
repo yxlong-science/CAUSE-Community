@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yxlong-science/CAUSE-Community/blob/main/schema/cause-trait-specific-skill-manifest-v1.schema.json",
+  "title": "CAUSE published Trait-specific Skill manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "apiVersion",
+    "skillId",
+    "skillVersion",
+    "publishedAt",
+    "traitClassIds",
+    "traitScope",
+    "generalSkillsCompatibility",
+    "files"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "apiVersion": { "const": "cause-trait-specific-skill/v1" },
+    "skillId": { "$ref": "#/$defs/skillId" },
+    "skillVersion": { "$ref": "#/$defs/semver" },
+    "publishedAt": { "type": "string", "format": "date-time" },
+    "traitClassIds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/traitClassId" }
+    },
+    "traitScope": { "$ref": "#/$defs/traitScope" },
+    "generalSkillsCompatibility": { "$ref": "#/$defs/compatibility" },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules", "examples", "skill", "knowledge", "provenance"],
+      "properties": {
+        "rules": { "$ref": "#/$defs/rulesFile" },
+        "examples": { "$ref": "#/$defs/examplesFile" },
+        "skill": { "$ref": "#/$defs/skillFile" },
+        "knowledge": { "$ref": "#/$defs/knowledgeFile" },
+        "provenance": { "$ref": "#/$defs/provenanceFile" }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "skillId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "traitClassId": {
+      "enum": [
+        "disease-disorder",
+        "body-size-morphology",
+        "molecular-cellular-measurement",
+        "physiological-biological-process",
+        "behavior-cognition-exposure",
+        "treatment-response-outcome",
+        "other-mixed-trait"
+      ]
+    },
+    "traitScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preferredLabel",
+        "accession",
+        "termUrl",
+        "ontologyVersion",
+        "applicability",
+        "scopeRationale"
+      ],
+      "properties": {
+        "preferredLabel": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "accession": { "type": "string", "pattern": "^EFO:[0-9]{7}$" },
+        "termUrl": {
+          "type": "string",
+          "pattern": "^http://www\\.ebi\\.ac\\.uk/efo/EFO_[0-9]{7}$"
+        },
+        "ontologyVersion": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "applicability": { "enum": ["exact", "include-descendants"] },
+        "scopeRationale": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimumGeneralSkillsVersion", "maximumGeneralSkillsVersion"],
+      "properties": {
+        "minimumGeneralSkillsVersion": { "$ref": "#/$defs/semver" },
+        "maximumGeneralSkillsVersion": {
+          "oneOf": [
+            { "$ref": "#/$defs/semver" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "bytes", "sha256"],
+      "properties": {
+        "filename": { "type": "string" },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "rulesFile": {
+      "allOf": [
+        { "$ref": "#/$defs/file" },
+        { "properties": { "filename": { "const": "v2g_inference_rules.md" } } }
+      ]
+    },
+    "examplesFile": {
+      "allOf": [
+        { "$ref": "#/$defs/file" },
+        { "properties": { "filename": { "const": "v2g_inference_examples.md" } } }
+      ]
+    },
+    "skillFile": {
+      "allOf": [
+        { "$ref": "#/$defs/file" },
+        { "properties": { "filename": { "const": "SKILL.md" } } }
+      ]
+    },
+    "knowledgeFile": {
+      "allOf": [
+        { "$ref": "#/$defs/file" },
+        { "properties": { "filename": { "const": "knowledge.json" } } }
+      ]
+    },
+    "provenanceFile": {
+      "allOf": [
+        { "$ref": "#/$defs/file" },
+        { "properties": { "filename": { "const": "provenance.json" } } }
+      ]
+    }
+  }
+}
