@@ -66,11 +66,40 @@ Every Comment or Add submission must provide:
 1. the smallest reusable scientific change;
 2. public evidence supporting material claims;
 3. intended scope, limitations, and uncertainty;
-4. related or potentially conflicting item IDs when known;
+4. related or potentially conflicting item IDs when known (a Trait-specific
+   item may specialize a General item but may not override it; see the README);
 5. confirmation that the contributor has the right to share the material.
 
 Do not submit prompts, runtime commands, tool instructions, credentials,
 private data, patient-level data, local paths, or MCP configuration.
+
+## Evidence of effect
+
+A Rule, Example, or Pitfall is accepted for what it changes, not only for being
+true. Each Add submission should name at least one locus (lead variant and
+Trait) where the item is expected to change the inference, and say what should
+change. Before publication a maintainer runs CAUSE on that locus with and
+without the item and records the two rankings in the pull request. An item that
+changes nothing on its own example is returned for revision.
+
+Because an item is usually written after seeing a case it would have fixed,
+that case shows the item can work; it is not evidence of general accuracy. The
+maintainer also runs at least one other locus of the same Trait where CAUSE was
+already correct and records that the ranking did not get worse.
+
+## Benchmark integrity
+
+Published Skills must stay usable for evaluating CAUSE.
+
+- An item states a reusable judgment for a Trait. It must not state the answer
+  for a locus ("at locus X the causal gene is Y"). Examples may teach from
+  loci whose causal gene is established in the literature, but such a locus is
+  then recorded as *used for teaching* and cannot count as an evaluation locus
+  for any CAUSE version that loads the Example.
+- When CAUSE publishes a benchmark, its loci are listed as evaluation loci.
+  Items that name the reference gene of an evaluation locus are rejected.
+- A result obtained with a Trait-specific Skill is reported as such, with the
+  Skill ID and version.
 
 ## Maintainer publication work
 
@@ -134,8 +163,12 @@ tombstone. Active cross-references must point to active items.
 Trait-specific Skill IDs are repository-wide stable slugs. Each published Skill
 version carries its own immutable Trait scope and content manifest.
 
-## License gate
+## License of contributions
 
-The repository owner must choose an explicit repository/content license and
-document inbound contribution terms before third-party scientific text is
-merged. Issues may be discussed before that decision, but acceptance must wait.
+Skills content and documentation are licensed under CC BY 4.0
+([LICENSE-CONTENT.md](LICENSE-CONTENT.md)); software is licensed under MIT
+([LICENSE](LICENSE)). Contributions are accepted under the same terms
+(inbound = outbound): by submitting an issue or pull request you license your
+contribution accordingly and confirm that you have the right to share it. Do
+not paste text you cannot license this way; summarize it in your own words and
+cite the source.

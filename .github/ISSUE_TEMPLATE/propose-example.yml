@@ -53,6 +53,11 @@ body:
       description: Add publications, DOIs, public data, or stable links that support this Example.
     validations:
       required: true
+  - type: textarea
+    id: evidence_of_effect
+    attributes:
+      label: Where should this change the result? (optional but recommended)
+      description: Name at least one locus (lead variant and Trait) where this item should change the inference, and what should change. Maintainers run CAUSE with and without the item before publication. Do not state the causal gene of a published CAUSE evaluation locus.
   - type: checkboxes
     id: confirmations
     attributes:

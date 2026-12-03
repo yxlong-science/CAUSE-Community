@@ -23,6 +23,37 @@ This repository is physically separate from the CAUSE application, runtime
 state, MCP configuration, credentials, and research outputs. It contains only
 versioned V2G Inference Skills and their review records.
 
+## Two kinds of Skills
+
+CAUSE uses the word *Skill* for two different things. Only the second is
+community content:
+
+- **Agent Skills** are the working instructions of the five CAUSE agents: how
+  to query each database, what to record, how to review. They ship with the
+  CAUSE application, are fixed for a given application version, and are not
+  edited through CAUSE Community.
+- **V2G Inference Skills** are the scientific Rules, Examples, and Pitfalls
+  the principal investigator reads before ranking genes. General Skills and
+  Trait-specific Skills are both of this kind, and this repository holds them.
+
+Community content therefore says how to *reason* about evidence, never how to
+*fetch* it.
+
+## How General and Trait-specific Skills combine
+
+For a Task, CAUSE loads the General Skills first and then each selected
+Trait-specific Skill.
+
+- General Rules and Pitfalls are constraints that apply to every Trait.
+- A Trait-specific item may **narrow or specialize** a General item for its
+  Trait scope: which tissues and cell types matter, which evidence is usually
+  uninformative, which mistakes are common for that Trait.
+- A Trait-specific item may **not override** a General item. If the two appear
+  to conflict, the General item holds and the inference must state the
+  conflict instead of silently choosing one.
+- Maintainers reject a Trait-specific item that only works by contradicting a
+  General item; the right path is a Comment on that General item.
+
 ## Co-create with CAUSE Community
 
 ### General Skills
@@ -142,6 +173,11 @@ before contributing or publishing a change.
 Never add secrets, API keys, local paths, MCP configuration, patient data,
 private datasets, or generated research artifacts.
 
-No software or content license has been selected yet. Third-party scientific
-text must not be merged until the repository owner selects a license and
-documents inbound contribution terms.
+## License
+
+- Skills content and documentation: **CC BY 4.0**, see
+  [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- Software (`scripts/`, `schema/`, forms and workflows): **MIT**, see
+  [LICENSE](LICENSE).
+
+Contributions are accepted under the same terms (inbound = outbound).
