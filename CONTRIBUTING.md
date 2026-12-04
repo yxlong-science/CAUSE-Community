@@ -82,6 +82,17 @@ change. Before publication a maintainer runs CAUSE on that locus with and
 without the item and records the two rankings in the pull request. An item that
 changes nothing on its own example is returned for revision.
 
+The two runs must differ only in the item: the same CAUSE version, model,
+reasoning setting, prompt and General Skills, and the same capability mode. A
+Task with a Trait-specific Skill runs in the restricted mode (see the README),
+so the run without the item is started with `--restricted-capabilities`. The
+pull request records, for each run, the `softwareProvenance` and
+`inferenceCapability` entries of its run record.
+
+Rankings vary between repeated runs of the same Task, mostly below the first
+rank. Each arm is therefore run at least twice, and a change counts only if it
+is larger than the difference between the repeats of the same arm.
+
 Because an item is usually written after seeing a case it would have fixed,
 that case shows the item can work; it is not evidence of general accuracy. The
 maintainer also runs at least one other locus of the same Trait where CAUSE was

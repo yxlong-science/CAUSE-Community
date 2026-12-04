@@ -137,6 +137,31 @@ Raw issues, pull-request branches, and unreviewed content are never loaded by
 CAUSE. Failed or offline synchronization leaves the last verified local Skills
 intact.
 
+## What synchronizing and selecting a Skill change in a Task
+
+Synchronizing alone changes nothing. As long as the synchronized General Skills
+are byte-identical to the General Skills shipped with the installed CAUSE
+version, a Task runs exactly as it did before the sync.
+
+A Task is handled differently only when it will read text that did not ship
+with the installed CAUSE version: a General Skills release whose content
+differs from the built-in one, or any selected Trait-specific Skill. CAUSE
+compares file hashes to decide this; where the files were installed from does
+not matter. In such a Task the principal-investigator agent cannot run shell
+commands and can make only a bounded number of direct database calls. Skill
+text is scientific content, and this keeps it from steering tools. Evidence
+collection by the specialist agents is not affected.
+
+Every Task records which case applied, under `inferenceCapability` in its run
+record: the mode (`standard` or `restricted`), the reasons, the call limit, and
+the hashes of the built-in files and of the files the Task read. Together with
+the recorded Skill versions and software version, this is what a reader needs
+to repeat the Task under the same conditions.
+
+To measure what a Skill changes, the Task without the Skill must be started in
+the same mode as the Task with it (`--restricted-capabilities` on the command
+line). Otherwise the two Tasks differ in more than the Skill.
+
 ## Repository layout
 
 - `releases.json` — stable General Skills pointer plus the integrity anchor for
